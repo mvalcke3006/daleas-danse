@@ -5,21 +5,26 @@ import kids from '../assets/img/coursinitiationjazz_daleasdanse.jpg';
 import jazz from '../assets/img/coursdansemodernjazz_daleasdanseannecy.jpg';
 import duo from '../assets/img/daleasdansestage-web-copyrightdaleasdanse.jpg';
 import yoga from '../assets/img/coursyogaannecy-marysedaleas.jpg';
+import studio from '../assets/img/espacedaleas-salle1.jpg';
+import scene from '../assets/img/spectacle-2.jpg';
 import gala from '../assets/img/daleasdanse-slide4.jpg';
 import team from '../assets/img/daleasdanse-contactdianeetdelphine.jpg';
 
 const base = import.meta.env.BASE_URL;
 const logo = await getImage({ src: figure, width: 861, format: 'webp', quality: 90 });
 
-// Disposition symétrique autour du logo : 2 photos en haut, 4 en bas, mêmes tailles et mêmes écarts.
-// mx / my : position sur téléphone (4 photos aux quatre coins ; sans mx, la photo est masquée).
+// Photos éparpillées sur tout l'écran : l'air posées au hasard, mais placées à la main.
+// Tailles, hauteurs et inclinaisons varient ; aucune ne passe sous le menu, le titre ou le logo.
+// mx / my : position sur téléphone (sans mx, la photo est masquée sur téléphone).
 const photos = [
-  { src: gala, x: 21, y: 24, w: 15, r: -3, d: 0.5, ratio: '4/3', pos: '50% 40%', href: 'galerie/', mx: 17, my: 27 },
-  { src: team, x: 79, y: 24, w: 15, r: 3, d: 0.5, ratio: '4/3', pos: '40% 50%', href: 'ecole/', mx: 83, my: 27 },
-  { src: duo, x: 13, y: 77, w: 11, r: -3, d: 0.5, ratio: '4/5', pos: '45% 30%', href: 'stages/', mx: 14, my: 71 },
-  { src: jazz, x: 30, y: 77, w: 11, r: 3, d: 0.5, ratio: '4/5', pos: '50% 50%', href: 'horaires/' },
-  { src: yoga, x: 70, y: 77, w: 11, r: -3, d: 0.5, ratio: '4/5', pos: '50% 35%', href: 'yoga-annecy/' },
-  { src: kids, x: 87, y: 77, w: 11, r: 3, d: 0.5, ratio: '4/5', pos: '50% 40%', href: 'horaires/', mx: 86, my: 71 },
+  { src: duo, x: 10, y: 28, w: 10, r: -6, d: 0.6, ratio: '4/5', pos: '45% 30%', href: 'stages/', mx: 13, my: 25 },
+  { src: team, x: 28, y: 22, w: 13, r: 4, d: 0.35, ratio: '4/3', pos: '40% 50%', href: 'ecole/', mx: 11, my: 64 },
+  { src: studio, x: 67, y: 31, w: 8, r: 5, d: 0.3, ratio: '4/3', pos: '30% 50%', href: 'espace-daleas-location-de-salles-annecy/' },
+  { src: gala, x: 85, y: 24, w: 16, r: -3, d: 0.7, ratio: '4/3', pos: '50% 40%', href: 'galerie/', mx: 85, my: 30 },
+  { src: jazz, x: 8, y: 75, w: 12, r: 5, d: 0.7, ratio: '4/5', pos: '50% 50%', href: 'horaires/' },
+  { src: kids, x: 27, y: 87, w: 9, r: -7, d: 0.3, ratio: '4/5', pos: '50% 40%', href: 'horaires/', mx: 90, my: 57 },
+  { src: yoga, x: 71, y: 82, w: 10, r: -4, d: 0.45, ratio: '4/5', pos: '50% 35%', href: 'yoga-annecy/', mx: 74, my: 75 },
+  { src: scene, x: 90, y: 70, w: 13, r: 6, d: 0.55, ratio: '4/3', pos: '50% 50%', href: 'galerie/' },
 ];
 const shots = await Promise.all(photos.map((p) => getImage({ src: p.src, width: 520, format: 'webp' })));
 ---
