@@ -6,19 +6,23 @@ import { rooms, rental } from '../../data/brands';
 import { site, sms } from '../../data/site';
 import { images } from '../../data/images';
 
+const weekendShort: Record<string, string> = { '½ journée': 'le matin', 'Soirée': 'en soirée', 'Journée': 'la journée' };
 const fields = [
   { k: 'salle', label: 'Studio', opts: [...rooms.map((r) => ({ v: r.slug, t: `le ${r.name}` })), { v: 'any', t: 'n’importe quel studio' }] },
   { k: 'act', label: 'Activité', opts: ['un cours de yoga', 'un cours de pilates', 'un cours de danse', 'une répétition', 'un stage', 'une autre activité'].map((t) => ({ v: t, t })) },
   {
     k: 'form',
     label: 'Formule',
+    // Libellés courts pour tenir sur une ligne de téléphone : les horaires de chaque formule sont sur la page Tarifs.
     opts: [
       { v: 'heure', t: `à l’heure (${rental.hourly.price} €/h)` },
-      ...rental.weekend.map((w) => ({ v: w.label, t: `le week-end, ${w.label === '½ journée' ? '½ journée le matin' : `${w.label.toLowerCase()} ${w.when}`} (${w.price} €)` })),
+      ...rental.weekend.map((w) => ({ v: w.label, t: `le week-end, ${weekendShort[w.label] ?? w.label.toLowerCase()} (${w.price} €)` })),
     ],
   },
   { k: 'freq', label: 'Fréquence', opts: ['ponctuellement', 'chaque semaine'].map((t) => ({ v: t, t })) },
 ];
+// Texte après chaque trou : la ponctuation reste collée au trou (pas de virgule seule en début de ligne).
+const after = [' pour ', ', ', ', ', '.'].map((s) => ({ punct: s.match(/^[^\s]*/)![0], rest: s.replace(/^[^\s]*/, '') }));
 ---
 <Base
   title="Réserver un studio"
@@ -35,10 +39,10 @@ const fields = [
         Bonjour, je souhaite louer{' '}
         {fields.map((f, i) => (
           <>
-            <label class="msg__sel">
+            <span class="msg__unit"><label class="msg__sel">
               <span class="sr-only">{f.label}</span>
               <select data-k={f.k}>{f.opts.map((o) => <option value={o.v}>{o.t}</option>)}</select>
-            </label>{['', ' pour ', ', ', ', '][i + 1] ?? '.'}
+            </label>{after[i].punct}</span>{after[i].rest}
           </>
         ))}
       </p>
@@ -66,13 +70,19 @@ const fields = [
   .rv__ph :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .rv__side address { font-style: normal; }
 
-  .msg { display: grid; gap: 1.25rem; padding: clamp(1.25rem, 2.5vw, 2rem); border-radius: 4px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
-  .msg__text { font-size: clamp(1.3rem, 2.1vw, 1.9rem); font-weight: 300; line-height: 1.6; letter-spacing: var(--tr-lead); }
-  .msg__sel { position: relative; display: inline-block; max-width: 100%; }
+  .msg { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; min-width: 0; padding: clamp(1.25rem, 2.5vw, 2rem); border-radius: 4px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+  .msg__text { font-size: clamp(1.15rem, 2.1vw, 1.9rem); font-weight: 300; line-height: 1.6; letter-spacing: var(--tr-lead); overflow-wrap: break-word; }
+  /* Un select natif prend la largeur de sa plus longue option : on le borne à la ligne
+     pour que la phrase à trous passe à la ligne au lieu de déborder sur téléphone. */
+  /* Trou + ponctuation : le trou peut rétrécir, la ponctuation reste collée à lui. */
+  .msg__unit { display: inline-flex; align-items: baseline; max-width: 100%; white-space: nowrap; }
+  .msg__sel { position: relative; display: block; flex: 0 1 auto; min-width: 0; }
   .msg__sel select {
     appearance: none;
     -webkit-appearance: none;
+    display: block;
     max-width: 100%;
+    text-overflow: ellipsis;
     padding: 0 1.1em 0 0;
     border: 0;
     border-bottom: 1px solid currentColor;
@@ -89,7 +99,7 @@ const fields = [
   .msg__sel select:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
   .msg__sel option { color: #000; }
   .msg__send { margin-top: 0.5rem; }
-  @media (max-width: 900px) { .rv { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .rv { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <script>
