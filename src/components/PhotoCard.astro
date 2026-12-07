@@ -12,8 +12,9 @@ interface Props {
   meta?: string;
   todo?: boolean;
   ratio?: string;
+  cta?: string;
 }
-const { href, photo, pos = '50% 40%', label, title, meta, todo, ratio = '4 / 5' } = Astro.props;
+const { href, photo, pos = '50% 40%', label, title, meta, todo, ratio = '4 / 5', cta = 'Voir la fiche' } = Astro.props;
 ---
 <a href={href} class:list={['pc', todo && 'pc--todo', !photo && 'pc--text']} data-reveal>
   {photo && (
@@ -27,6 +28,7 @@ const { href, photo, pos = '50% 40%', label, title, meta, todo, ratio = '4 / 5' 
     <span class="label muted">{label}</span>
     <span class="pc__t">{title}</span>
     {meta && <span class="pc__m">{meta}</span>}
+    <span class="pc__cta">{cta}<span class="pc__arrow" aria-hidden="true">→</span></span>
   </span>
 </a>
 
@@ -34,8 +36,29 @@ const { href, photo, pos = '50% 40%', label, title, meta, todo, ratio = '4 / 5' 
   .pc { display: grid; gap: 0.9rem; }
   .pc__img { display: block; border-radius: 4px; }
   .pc__img :global(img) { position: absolute; inset: 0; }
-  .pc--text { align-content: start; padding-top: 1rem; border-top: 1px solid var(--ink); }
-  .pc--text .pc__cap { gap: 0.5rem; justify-items: start; }
+  /* Carte sans photo : un vrai bloc cliquable (cadre, fond, « Voir la fiche → »). */
+  .pc--text {
+    align-content: stretch;
+    padding: clamp(1.1rem, 2vw, 1.5rem);
+    border-radius: 6px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition: box-shadow 0.3s var(--ease-out), translate 0.3s var(--ease-out);
+  }
+  .pc--text .pc__cap { gap: 0.5rem; justify-items: start; align-content: start; height: 100%; grid-template-rows: auto auto 1fr auto; }
+  .pc--text:not(:has(.pc__m)) .pc__cap { grid-template-rows: auto 1fr auto; }
+  .pc--text:hover, .pc--text:focus-visible { box-shadow: inset 0 0 0 1px var(--ink); translate: 0 -3px; }
+  .pc__cta {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    min-height: 44px; margin-top: 0.4rem;
+    font-size: max(0.75rem, var(--fs-min)); letter-spacing: var(--tr-caps); text-transform: uppercase;
+    transition: color 0.3s var(--ease-out);
+  }
+  .pc--text .pc__cta { align-self: end; width: 100%; justify-content: space-between; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--line); min-height: 0; }
+  .pc__arrow { transition: translate 0.3s var(--ease-out); }
+  .pc:hover .pc__cta, .pc:focus-visible .pc__cta { color: var(--plum); }
+  .pc:hover .pc__arrow, .pc:focus-visible .pc__arrow { translate: 4px 0; }
+  @media (prefers-reduced-motion: reduce) { .pc--text:hover, .pc:hover .pc__arrow { translate: none; } }
   .pc__todo { position: absolute; top: 10px; left: 10px; z-index: 2; --chip-bg: #fff; color: #000; }
   .pc__cap { display: grid; gap: 0.3rem; }
   .pc__t { font-size: clamp(1.3rem, 2vw, 1.75rem); font-weight: 300; line-height: 1.1; letter-spacing: var(--tr-h3); text-transform: uppercase; transition: color 0.3s var(--ease-out); }
