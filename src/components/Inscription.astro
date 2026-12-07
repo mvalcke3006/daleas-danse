@@ -1,10 +1,14 @@
 ---
-import { site, tel, membership } from '../data/site';
+import { site, tel, membership, toConfirm } from '../data/site';
 const here = Astro.url.pathname;
 const steps = [
-  { t: 'Choisir un cours', p: 'Repérez le cours qui correspond à l’âge et au niveau dans le planning.', href: '/horaires/', cta: 'Voir le planning' },
+  { t: 'Choisir un cours', p: `Repérez le cours qui correspond à l’âge et au niveau dans le planning.${toConfirm.trialClass ? ` ${toConfirm.trialClass}` : ''}`, href: '/horaires/', cta: 'Voir le planning' },
   { t: 'Appeler l’école', p: `Diane (${site.teachers[0].phone}) ou Delphine (${site.teachers[1].phone}) confirment la place et répondent à vos questions.`, href: tel(site.teachers[0].phone), cta: 'Appeler Diane', alt: { href: `mailto:${site.email}`, cta: 'Écrire un e-mail' } },
-  { t: 'Finaliser l’inscription', p: `Adhésion annuelle (${membership.map((m) => `${m.price} € ${m.label.toLowerCase()}`).join(', ')}), certificat médical et règlement du forfait.`, href: '/daleas-danse-annecy-tarifs/', cta: 'Voir les tarifs' },
+  { t: 'Finaliser l’inscription', p: `Adhésion annuelle (${membership.map((m) => `${m.price} € ${m.label.toLowerCase()}`).join(', ')}), certificat médical et règlement du forfait.`, href: '/daleas-danse-annecy-tarifs/', cta: 'Voir les tarifs',
+    more: [
+      { href: toConfirm.registrationPdf, cta: 'Bulletin d’inscription (PDF)' },
+      { href: toConfirm.medicalPdf, cta: 'Modèle de certificat médical (PDF)' },
+    ].filter((l) => l.href) },
 ];
 ---
 <section class="ins wrap sec">
@@ -21,6 +25,7 @@ const steps = [
         <span class="ins__links">
           {s.href !== here && <a href={s.href} class="tlink">{s.cta}</a>}
           {'alt' in s && s.alt && <a href={s.alt.href} class="tlink">{s.alt.cta}</a>}
+          {'more' in s && s.more.map((l) => <a href={l.href} class="tlink" target="_blank" rel="noopener">{l.cta}</a>)}
         </span>
       </li>
     ))}

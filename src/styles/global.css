@@ -520,7 +520,7 @@ html[data-theme='dark'] ::selection { background: var(--ink); color: var(--paper
     color-scheme: light;
   }
   html, body { background: #fff !important; color: #000 !important; }
-  .nav, .menu, .skip, .edge, .bglight, .lightfx, .grain, .cur, .pg-defs, .theme-veil, .ix__float, .marq { display: none !important; }
+  .nav, .menu, .skip, .edge, .bglight, .lightfx, .grain, .cur, .pg-defs, .theme-veil, .ix__float, .marq, .foot__word, .foot__top { display: none !important; }
   *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; text-shadow: none !important; }
   [data-reveal], [data-clip], [data-clip] img, .sw__i, .manif .w { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
   main { filter: none !important; opacity: 1 !important; }

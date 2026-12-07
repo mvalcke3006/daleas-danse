@@ -97,6 +97,8 @@ const isCurrent = (href: string) => (href === brand.home ? path === href : path.
     transition: transform 0.7s var(--ease-expo);
   }
   .nav.is-hidden { transform: translateY(-160%); }
+  /* Clavier : un en-tête masqué qui reçoit le focus réapparaît. */
+  .nav.is-hidden:focus-within { transform: none; }
   .nav.is-on-dark { mix-blend-mode: normal; color: #fff; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45); }
   .nav > * { pointer-events: auto; }
 

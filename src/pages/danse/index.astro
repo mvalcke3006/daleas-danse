@@ -3,7 +3,10 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import HeroFloat from '../../components/HeroFloat.astro';
 import IndexList from '../../components/IndexList.astro';
-import { announcement, schedule, upcomingWeekends, summerCamp, singleClass, ages } from '../../data/site';
+import { announcement, schedule, upcomingWeekends, summerCamp, singleClass, ages, toConfirm } from '../../data/site';
+
+// Spectacle : la ligne n'apparaît que lorsque Maryse a donné la date (voir toConfirm dans site.ts).
+const showLine = toConfirm.show.date ? ['Spectacle', toConfirm.show.date, toConfirm.show.place, toConfirm.show.tickets].filter(Boolean).join(' — ') : '';
 
 import yoga from '../../assets/img/coursyogaannecy-marysedaleas.jpg';
 import atelier from '../../assets/img/espace-atelier-pinceaux.jpg';
@@ -60,9 +63,10 @@ const finder = ages.map((a) => {
       <div class="expand__frame">
         <Image src={gala} alt="Les élèves de l’école réunis sur scène pour le spectacle de fin d’année" widths={[960, 1280]} sizes="100vw" />
       </div>
-      {announcement.show && (
+      {(announcement.show || showLine) && (
         <div class="expand__caption">
-          <a href="/contact-tel/" class="chip">{announcement.eyebrow} — {announcement.title}</a>
+          {showLine && <p class="chip">{showLine}</p>}
+          {announcement.show && <a href="/contact-tel/" class="chip">{announcement.eyebrow} — {announcement.title}</a>}
         </div>
       )}
     </div>
@@ -199,6 +203,8 @@ const finder = ages.map((a) => {
   .expand__w--l { right: calc(100% - (1 - var(--p)) * 24%); padding-right: clamp(0.75rem, 1.6vw, 1.75rem); }
   .expand__w--r { left: calc(100% - (1 - var(--p)) * 24%); padding-left: clamp(0.75rem, 1.6vw, 1.75rem); }
   .expand__caption { position: absolute; left: var(--side); right: var(--side); bottom: calc(clamp(70px, 13vh, 150px) + 0.5rem); opacity: clamp(0, calc((var(--p) - 0.6) * 4), 1); }
+  .expand__caption:focus-within { opacity: 1; } /* clavier : le lien de l'annonce ne reste pas invisible */
+  .expand__caption { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .expand__caption .chip { --chip-bg: var(--white); color: var(--ink); font-size: 0.875rem; padding: 11px 16px; border-radius: 999px; white-space: normal; max-width: 100%; line-height: 1.35; }
 
   .hub-intro { padding: var(--section) 0; }

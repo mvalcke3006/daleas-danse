@@ -48,6 +48,29 @@ export const maryseYoga = {
   price: '', // ex. 'xx € le trimestre'
 };
 
+// Autres infos À DEMANDER À MARYSE (voir A-DEMANDER-A-MARYSE.md, partie 7).
+// Ne rien inventer : tant qu'un champ est vide, RIEN ne s'affiche sur le site. Dès qu'il est rempli, le bloc apparaît.
+export const toConfirm = {
+  // Spectacle de fin d'année → page /danse/, sur la photo du spectacle.
+  show: { date: '', place: '', tickets: '' }, // ex. date: 'Samedi 00 juin 2027', place: 'Salle…', tickets: 'Billets en vente à l’école'
+  // Cours d'essai → encart « S'inscrire », étape 01. ex. 'Le premier cours d’essai est gratuit.'
+  trialClass: '',
+  // Fichiers à déposer dans public/ → encart « S'inscrire », étape 03. ex. '/bulletin-inscription.pdf'
+  registrationPdf: '',
+  medicalPdf: '',
+  // À quels moments appeler Diane et Delphine → page /contact-tel/. ex. 'De préférence en dehors des heures de cours.'
+  callHours: '',
+  // Exemple chiffré de la réduction famille → page Tarifs.
+  familyDiscountExample: '',
+  // Venir à l'Espace → pages /contact-tel/ et /espace-daleas/le-lieu/.
+  access: { parking: '', bus: '', train: '' },
+};
+export const accessList = [
+  ['Parking', toConfirm.access.parking],
+  ['Bus', toConfirm.access.bus],
+  ['Gare', toConfirm.access.train],
+].filter(([, v]) => v);
+
 export const navigation = [
   { label: 'L’école', href: '/ecole/' },
   { label: 'Horaires', href: '/horaires/' },

@@ -4,7 +4,7 @@ import Inscription from '../components/Inscription.astro';
 import TitleHero from '../components/TitleHero.astro';
 import kids from '../assets/img/coursinitiationjazz_daleasdanse.jpg';
 import {
-  season, membership, kidsPricing, mainPricing, unlimited, singleClass, card10, pricingRules, ages,
+  season, membership, kidsPricing, mainPricing, unlimited, singleClass, card10, pricingRules, ages, toConfirm,
 } from '../data/site';
 
 const data = {
@@ -97,6 +97,7 @@ const kidsGroup = ages.find((a) => a.id === 'enfants');
         {pricingRules.yearly.map((r) => <p class="prose">{r}</p>)}
         <p class="label rules__h">Réduction</p>
         <p class="prose">{pricingRules.discount}</p>
+        {toConfirm.familyDiscountExample && <p class="prose muted">{toConfirm.familyDiscountExample}</p>}
       </div>
       <div class="ctas rules__cta">
         <a href="/horaires/" class="btn">Choisir un cours</a>

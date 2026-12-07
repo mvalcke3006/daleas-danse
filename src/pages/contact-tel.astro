@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Inscription from '../components/Inscription.astro';
 import TitleHero from '../components/TitleHero.astro';
-import { site, tel, sms } from '../data/site';
+import { site, tel, sms, toConfirm, accessList } from '../data/site';
 const address = `${site.address.street}, ${site.address.zip} ${site.address.city}`;
 ---
 <Base
@@ -24,6 +24,7 @@ const address = `${site.address.street}, ${site.address.zip} ${site.address.city
       <span class="ct__who"><span class="label">E-mail de l’école</span><span class="label muted">Cours & stages — écrire</span></span>
       <span class="ct__mail">{site.email}</span>
     </a>
+    {toConfirm.callHours && <p class="prose muted ct__hours">{toConfirm.callHours}</p>}
   </section>
 
   <Inscription />
@@ -33,6 +34,11 @@ const address = `${site.address.street}, ${site.address.zip} ${site.address.city
       <p class="label muted">Adresse</p>
       <p class="ct-info__big">{site.address.venue}</p>
       <p class="prose">{address}</p>
+      {accessList.length > 0 && (
+        <ul class="ct-info__access">
+          {accessList.map(([k, v]) => <li><span class="label muted">{k}</span><span class="prose">{v}</span></li>)}
+        </ul>
+      )}
       <div class="ct-info__act">
         <a href={site.mapsUrl} target="_blank" rel="noopener" class="tlink">Itinéraire ↗</a>
         <button class="tlink" data-copy={address}><span data-copy-t>Copier l’adresse</span></button>
@@ -56,6 +62,9 @@ const address = `${site.address.street}, ${site.address.zip} ${site.address.city
 
 <style>
   .ct { padding-top: var(--section); }
+  .ct__hours { padding-top: 1rem; }
+  .ct-info__access { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+  .ct-info__access li { display: grid; gap: 0.15rem; }
   .ct__top { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--ink); }
   .ct__row { display: block; padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(1rem, 2vw, 1.5rem); border-bottom: 1px solid var(--line); transition: color 0.4s var(--ease-out); }
   .ct__who { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 0.5rem; }

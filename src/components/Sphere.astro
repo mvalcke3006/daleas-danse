@@ -470,6 +470,8 @@ const full = await Promise.all(
     addEventListener('pointerup', () => { dragging = false; root.classList.remove('is-drag'); });
     root.addEventListener('click', (e) => { if (moved > 8) e.preventDefault(); }, true);
     tiles.forEach((tile, i) => {
+      // Clavier : la photo qui reçoit le focus vient au premier plan (sinon le focus part derrière la sphère).
+      tile.addEventListener('focus', () => { if (!flat.matches && focus !== i && tile.matches(':focus-visible')) center(i); });
       tile.addEventListener('click', (e) => {
         if (moved > 8) return;
         e.preventDefault();

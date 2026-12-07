@@ -137,6 +137,31 @@ Règles et tarifs, pour éviter les malentendus :
 
 ---
 
+## 7. Questions venues des tests utilisateurs
+
+Ces infos manquaient aux testeurs. La place est prête dans le site : rien ne s'affiche tant que la réponse n'est pas saisie.
+
+| Question | Où saisir la réponse | Où elle s'affichera |
+|---|---|---|
+| **Spectacle de fin d'année** : date, lieu, billets | `toConfirm.show` dans `src/data/site.ts` | `/danse/`, sur la photo du spectacle |
+| **Cours d'essai** : oui ou non ? Gratuit ? | `toConfirm.trialClass` | encart « S'inscrire », étape 01 |
+| **Bulletin d'inscription** et **modèle de certificat médical** (PDF) | déposer les PDF dans `public/`, puis `toConfirm.registrationPdf` et `toConfirm.medicalPdf` | encart « S'inscrire », étape 03 |
+| **À quels moments appeler** Diane et Delphine | `toConfirm.callHours` | `/contact-tel/` |
+| **Réduction famille** : un exemple chiffré pour 2 enfants | `toConfirm.familyDiscountExample` | page Tarifs |
+| **Accès** : parkings, bus, gare à pied | `toConfirm.access` | `/contact-tel/` et `/espace-daleas/le-lieu/` |
+| **Yoga de Maryse** : téléphone, créneaux, tarif | `maryseYoga` dans `src/data/site.ts` | `/yoga-annecy/` (affiche « À compléter » en attendant) |
+| **Prochains stages** : dates, intervenants, âge minimum, niveau | `weekends` et `summerCamp` dans `src/data/site.ts` | `/stages/` et `/danse/` |
+| **Studios** : surface et capacité | `surface` et `capacity` de chaque studio dans `src/data/brands.ts` | fiches des studios (« À préciser » en attendant) |
+
+Sans emplacement pour l'instant, à décider avec elle :
+- [ ] **Qui enseigne quel cours** : Diane ou Delphine ?
+- [ ] **Location** : fêtes ou événements autorisés ? Location par des mineurs ?
+- [ ] **Hip-hop** : il n'y a pas de cours. Faut-il orienter vers le jazz ados ?
+- [ ] **Diplômes** de Claire Chanet, Alain Pardigon, Cap Annecy et Clément Moreau
+- [ ] **Anglais** : faut-il un petit résumé pour les expatriés ?
+
+---
+
 ## Récap ultra-court à envoyer
 
 1. Accès au nom de domaine, à l'hébergeur et au WordPress actuels (par invitation de préférence)
