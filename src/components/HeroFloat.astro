@@ -13,13 +13,13 @@ const base = import.meta.env.BASE_URL;
 const logo = await getImage({ src: figure, width: 861, format: 'webp', quality: 90 });
 
 const photos = [
-  { src: duo, x: 15, y: 20, w: 11, r: -6, d: 0.25, ratio: '4/5', pos: '45% 30%', href: 'stages/' },
+  { src: duo, x: 14, y: 29, w: 11, r: -6, d: 0.25, ratio: '4/5', pos: '45% 30%', href: 'stages/' },
   { src: gala, x: 79, y: 27, w: 15, r: 4, d: 1, ratio: '4/3', pos: '50% 40%', href: 'galerie/' },
   { src: kids, x: 87, y: 63, w: 10, r: 7, d: 0.3, ratio: '3/4', pos: '50% 40%', href: 'horaires/' },
   { src: team, x: 11, y: 70, w: 16, r: -3, d: 0.95, ratio: '4/3', pos: '40% 50%', href: 'ecole/' },
   { src: jazz, x: 30, y: 90, w: 9, r: 5, d: 0.55, ratio: '3/4', pos: '50% 50%', href: 'horaires/' },
   { src: yoga, x: 70, y: 88, w: 10, r: -5, d: 0.5, ratio: '3/4', pos: '50% 35%', href: 'yoga-annecy/' },
-  { src: studio, x: 64, y: 8, w: 8, r: 3, d: 0.2, ratio: '4/3', pos: '30% 50%', href: 'espace-daleas-location-de-salles-annecy/' },
+  { src: studio, x: 65, y: 20, w: 8, r: 3, d: 0.2, ratio: '4/3', pos: '30% 50%', href: 'espace-daleas-location-de-salles-annecy/' },
 ];
 const shots = await Promise.all(photos.map((p) => getImage({ src: p.src, width: 520, format: 'webp' })));
 ---
