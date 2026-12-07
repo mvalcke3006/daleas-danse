@@ -23,29 +23,29 @@ import sp5 from '../assets/img/spectacle-5.jpg';
 
 const base = import.meta.env.BASE_URL;
 
-type T = { src: ImageMetadata; r: string; pos: string; title: string; cap: string; href: string };
+type T = { src: ImageMetadata; r: string; pos: string; title: string; cap: string; href: string; alt: string };
 const H = 'horaires/', S = 'stages/', Y = 'yoga-annecy/', L = 'espace-daleas-location-de-salles-annecy/', C = 'contact-tel/';
 
 const all: T[] = [
-  { src: sp1, r: '16/10', pos: '50% 40%', title: 'Spectacle', cap: 'Toutes les classes sur scène', href: H },
-  { src: eveil, r: '3/4', pos: '45% 40%', title: 'Éveil rythmique', cap: '2 ans ½ – 5 ans', href: H },
-  { src: alain, r: '3/4', pos: '50% 30%', title: 'Alain Gruttadauria', cap: 'Modern Jazz, stage d’été', href: S },
-  { src: studio, r: '4/3', pos: '30% 50%', title: 'Espace Daléas', cap: 'Trois studios à louer', href: L },
-  { src: rouge, r: '3/4', pos: '40% 45%', title: 'Modern’Jazz', cap: 'Les plus jeunes', href: H },
-  { src: sp2, r: '1/1', pos: '50% 45%', title: 'Spectacle', cap: 'Fin d’année', href: H },
-  { src: yoga, r: '3/4', pos: '50% 35%', title: 'Yoga', cap: 'Viniyoga avec Maryse', href: Y },
-  { src: ados, r: '4/3', pos: '55% 45%', title: 'Jazz ados', cap: 'Du 1er au 3e degré', href: H },
-  { src: laure, r: '3/4', pos: '50% 35%', title: 'Laure Demollière', cap: 'Moderne, week-end', href: S },
-  { src: team, r: '4/5', pos: '35% 50%', title: 'Diane & Delphine', cap: 'Diplômées d’État en jazz', href: C },
-  { src: sp3, r: '16/10', pos: '50% 50%', title: 'Spectacle', cap: 'Classe chorégraphique', href: H },
-  { src: enfants, r: '1/1', pos: '60% 50%', title: 'Initiation jazz', cap: '6 – 9 ans', href: H },
-  { src: fred, r: '3/4', pos: '50% 30%', title: 'Frédéric Jean-Baptiste', cap: 'Organic Dance Movement', href: S },
-  { src: adultes, r: '1/1', pos: '40% 40%', title: 'Moderne', cap: 'Ados & adultes', href: H },
-  { src: duo, r: '4/3', pos: '45% 30%', title: 'Stage d’été', cap: '32e édition', href: S },
-  { src: coursEcole, r: '3/4', pos: '35% 50%', title: 'Jazz adultes', cap: 'Débutants à avancés', href: H },
-  { src: sp5, r: '1/1', pos: '45% 60%', title: 'Spectacle', cap: 'Sur la scène', href: H },
-  { src: pascal, r: '3/4', pos: '50% 35%', title: 'Pascal Loussouarn', cap: 'Chorégraphe invité', href: S },
-  { src: studioClass, r: '4/3', pos: '75% 50%', title: 'En studio', cap: 'Cours réguliers', href: H },
+  { src: sp1, r: '16/10', pos: '50% 40%', title: 'Spectacle', cap: 'Toutes les classes sur scène', href: H, alt: 'Un groupe de danseuses réunies en pyramide sur une scène éclairée en violet' },
+  { src: eveil, r: '3/4', pos: '45% 40%', title: 'Éveil rythmique', cap: '2 ans ½ – 5 ans', href: H, alt: 'Une professeure guide les bras d’une petite fille en tutu dans le studio' },
+  { src: alain, r: '3/4', pos: '50% 30%', title: 'Alain Gruttadauria', cap: 'Modern Jazz, stage d’été', href: S, alt: 'Alain Gruttadauria, bras levés, montre un mouvement devant les stagiaires' },
+  { src: studio, r: '4/3', pos: '30% 50%', title: 'Espace Daléas', cap: 'Trois studios à louer', href: L, alt: 'Un studio de l’Espace Daléas : parquet, barres de danse et grands rideaux clairs' },
+  { src: rouge, r: '3/4', pos: '40% 45%', title: 'Modern’Jazz', cap: 'Les plus jeunes', href: H, alt: 'De jeunes élèves en justaucorps rouge, assises sur le parquet, bras tendus' },
+  { src: sp2, r: '1/1', pos: '50% 45%', title: 'Spectacle', cap: 'Fin d’année', href: H, alt: 'Des élèves en robes claires et chapeaux, alignées sur scène' },
+  { src: yoga, r: '3/4', pos: '50% 35%', title: 'Yoga', cap: 'Viniyoga avec Maryse', href: Y, alt: 'Maryse Daléas assise sur les talons sur un tapis de yoga, mains posées sur les cuisses' },
+  { src: ados, r: '4/3', pos: '55% 45%', title: 'Jazz ados', cap: 'Du 1er au 3e degré', href: H, alt: 'Un cours d’ados en plein exercice au sol, la professeure au premier plan' },
+  { src: laure, r: '3/4', pos: '50% 35%', title: 'Laure Demollière', cap: 'Moderne, week-end', href: S, alt: 'Laure Demollière en appui sur les jambes, un bras tendu devant elle' },
+  { src: team, r: '4/5', pos: '35% 50%', title: 'Diane & Delphine', cap: 'Diplômées d’État en jazz', href: C, alt: 'Diane et Delphine Daléas en fente côte à côte, un bras levé' },
+  { src: sp3, r: '16/10', pos: '50% 50%', title: 'Spectacle', cap: 'Classe chorégraphique', href: H, alt: 'Des danseuses en chemise blanche croisent leurs épées au-dessus du groupe, sur scène' },
+  { src: enfants, r: '1/1', pos: '60% 50%', title: 'Initiation jazz', cap: '6 – 9 ans', href: H, alt: 'Des enfants en justaucorps bleu s’étirent au sol dans le studio' },
+  { src: fred, r: '3/4', pos: '50% 30%', title: 'Frédéric Jean-Baptiste', cap: 'Organic Dance Movement', href: S, alt: 'Frédéric Jean-Baptiste marche vers l’objectif, en combinaison sombre' },
+  { src: adultes, r: '1/1', pos: '40% 40%', title: 'Moderne', cap: 'Ados & adultes', href: H, alt: 'Des danseuses adultes penchées sur le côté, un bras allongé au-dessus de la tête' },
+  { src: duo, r: '4/3', pos: '45% 30%', title: 'Stage d’été', cap: '32e édition', href: S, alt: 'Deux danseuses en noir, cambrées, bras levés' },
+  { src: coursEcole, r: '3/4', pos: '35% 50%', title: 'Jazz adultes', cap: 'Débutants à avancés', href: H, alt: 'Un cours de jazz adultes vu de dos, face au miroir du studio' },
+  { src: sp5, r: '1/1', pos: '45% 60%', title: 'Spectacle', cap: 'Sur la scène', href: H, alt: 'Deux danseuses en longues robes blanches, penchées l’une vers l’autre sous un éclairage violet' },
+  { src: pascal, r: '3/4', pos: '50% 35%', title: 'Pascal Loussouarn', cap: 'Chorégraphe invité', href: S, alt: 'Pascal Loussouarn en mouvement pendant un stage, une main sur la poitrine' },
+  { src: studioClass, r: '4/3', pos: '75% 50%', title: 'En studio', cap: 'Cours réguliers', href: H, alt: 'Une classe entière en équilibre sur une jambe, bras ouverts, la professeure au premier plan' },
 ];
 const tiles = all;
 const groupOf = (t: T) =>
@@ -54,6 +54,10 @@ const groups = ['Cours', 'Stages', 'Yoga', 'Studios', 'L’équipe'];
 
 const imgs = await Promise.all(
   tiles.map((t) => getImage({ src: t.src, width: Math.min(t.src.width, 360), format: 'webp' }))
+);
+// Version agrandie (ouverte dans la visionneuse)
+const full = await Promise.all(
+  tiles.map((t) => getImage({ src: t.src, width: Math.min(t.src.width, 1400), format: 'webp' }))
 );
 ---
 <section class="sph" data-sphere aria-label="Galerie de l’école">
@@ -66,10 +70,11 @@ const imgs = await Promise.all(
         data-title={t.title}
         data-cap={t.cap}
         data-group={groupOf(t)}
-        aria-label={`${t.title} — ${t.cap}`}
+        data-full={full[i].src}
+        aria-label={`Agrandir la photo : ${t.title} — ${t.cap}`}
         draggable="false"
       >
-        <img src={imgs[i].src} alt="" style={`object-position:${t.pos}`} draggable="false" loading={i < 10 ? 'eager' : 'lazy'} />
+        <img src={imgs[i].src} alt={t.alt} style={`object-position:${t.pos}`} draggable="false" loading={i < 10 ? 'eager' : 'lazy'} />
       </a>
     ))}
   </div>
@@ -98,9 +103,24 @@ const imgs = await Promise.all(
 
   <div class="sph__foot label">
     <span>École de danse privée<br />Annecy</span>
-    <span class="muted sph__hint">Cliquer sur une photo pour l’agrandir — glisser pour tourner</span>
+    <span class="muted sph__hint">
+      <span class="sph__hint-mouse">Cliquer sur une photo pour la centrer, cliquer encore pour l’agrandir — glisser pour tourner</span>
+      <span class="sph__hint-touch">Toucher une photo pour la centrer, toucher encore pour l’agrandir — les flèches font tourner</span>
+      <span class="sph__hint-grid">Toucher une photo pour l’agrandir</span>
+    </span>
     <span class="r">Modern’Jazz, Moderne<br />Classe chorégraphique, Yoga</span>
   </div>
+
+  <dialog class="lb" data-lb aria-label="Photo agrandie">
+    <img class="lb__img" data-lb-img alt="" />
+    <div class="lb__bar">
+      <p class="lb__cap"><span class="lb__t" data-lb-t></span><span class="muted" data-lb-c></span></p>
+      <a class="tlink" data-lb-more href="#">Voir la page</a>
+    </div>
+    <button class="lb__btn lb__prev" data-lb-prev aria-label="Photo précédente"><span aria-hidden="true">←</span></button>
+    <button class="lb__btn lb__next" data-lb-next aria-label="Photo suivante"><span aria-hidden="true">→</span></button>
+    <button class="lb__btn lb__close" data-lb-close>Fermer</button>
+  </dialog>
 </section>
 
 <style>
@@ -140,7 +160,7 @@ const imgs = await Promise.all(
   .sph__caption { position: absolute; left: var(--side); top: calc(clamp(6rem, 14vh, 8rem) + 1.75rem); display: grid; gap: 0.35rem; pointer-events: none; }
   .sph__ct { font-size: clamp(1.6rem, 3vw, 2.8rem); font-weight: 300; line-height: 1; letter-spacing: var(--tr-h2); text-transform: uppercase; transition: opacity 0.3s var(--ease-out), transform 0.5s var(--ease-expo); }
   .sph__caption { pointer-events: auto; }
-  .sph__more { justify-self: start; margin-top: 0.5rem; font-size: 12px; letter-spacing: var(--tr-caps); text-transform: uppercase; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 2px; transition: color 0.3s var(--ease-out); }
+  .sph__more { justify-self: start; margin-top: 0.5rem; font-size: max(0.75rem, var(--fs-min)); letter-spacing: var(--tr-caps); text-transform: uppercase; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 2px; transition: color 0.3s var(--ease-out); }
   .sph__more:hover { color: var(--plum); }
   .sph__caption.is-swap .sph__ct { opacity: 0; transform: translateY(8px); }
   .sph__ctrls { position: absolute; right: var(--side); top: clamp(6rem, 14vh, 8rem); display: flex; align-items: center; gap: 6px; }
@@ -152,19 +172,19 @@ const imgs = await Promise.all(
     padding: 0 14px;
     border-radius: 999px;
     box-shadow: inset 0 0 0 1px var(--line);
-    font-size: 12px;
+    font-size: max(0.75rem, var(--fs-min));
     letter-spacing: var(--tr-caps);
     text-transform: uppercase;
     transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
   }
-  .sph__btn span[aria-hidden] { font-size: 16px; line-height: 1; transition: transform 0.5s var(--ease-expo); }
+  .sph__btn span[aria-hidden] { font-size: 1rem; line-height: 1; transition: transform 0.5s var(--ease-expo); }
   .sph__btn:hover { background: var(--plum); color: var(--white); box-shadow: none; }
   [data-prev]:hover span[aria-hidden] { transform: translateX(-3px); }
   [data-next]:hover span[aria-hidden] { transform: translateX(3px); }
   .sph__filters { position: absolute; left: 50%; bottom: clamp(3.5rem, 8vh, 5rem); translate: -50% 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; width: max-content; max-width: calc(100% - 2 * var(--side)); }
   .sph__chip {
     padding: 6px 0;
-    font-size: 12px;
+    font-size: max(0.75rem, var(--fs-min));
     letter-spacing: var(--tr-caps);
     text-transform: uppercase;
     color: var(--fg-muted);
@@ -189,7 +209,7 @@ const imgs = await Promise.all(
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 10px 24px -14px rgba(0, 0, 0, 0.35);
-    font-size: 13px;
+    font-size: max(0.8125rem, var(--fs-min));
     line-height: 1.35;
     pointer-events: none;
     opacity: 0;
@@ -212,12 +232,47 @@ const imgs = await Promise.all(
   @media (max-width: 640px) {
     .sph__foot .r, .sph__foot > span:first-child, .sph__count { display: none; }
     .sph__foot { justify-content: center; bottom: 0.75rem; }
-    .sph__hint { font-size: 10px; text-align: center; }
-    .sph__filters { bottom: 3rem; }
-    .sph__ctrls { top: auto; bottom: calc(clamp(3.5rem, 8vh, 5rem) + 3rem); right: 50%; translate: 50% 0; }
-    .sph__count, .sph__caption { top: clamp(5.5rem, 12vh, 7rem); }
-    .sph__tile { --u: clamp(40px, 12vw, 60px); }
-    }
+    .sph__hint { font-size: max(0.625rem, var(--fs-min)); text-align: center; }
+  }
+
+  /* Textes d'aide : un seul visible, selon l'appareil. */
+  .sph__hint-touch, .sph__hint-grid { display: none; }
+  @media (hover: none), (pointer: coarse) {
+    .sph__hint-mouse { display: none; }
+    .sph__hint-touch { display: inline; }
+  }
+
+  /* Téléphone (et navigateur sans JavaScript) : une grille simple à la place de la sphère. */
+  @media (max-width: 640px) {
+    .sph { height: auto; min-height: 0; overflow: visible; cursor: auto; padding: clamp(5.5rem, 14vh, 7rem) var(--side) 2rem; }
+    .sph__stage { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .sph__tile { position: static; width: auto; margin: 0; aspect-ratio: 1 !important; opacity: 1; border-radius: 3px; overflow: hidden; }
+    .sph__ui, .sph__tip { display: none; }
+    .sph__foot { position: static; margin-top: 1.25rem; }
+    .sph__hint-mouse, .sph__hint-touch { display: none; }
+    .sph__hint-grid { display: inline; }
+  }
+  :global(html.no-js) .sph { height: auto; overflow: visible; padding: 7rem var(--side) 2rem; }
+  :global(html.no-js) .sph__stage { position: static; display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 8px; }
+  :global(html.no-js) .sph__tile { position: static; width: auto; margin: 0; opacity: 1; }
+  :global(html.no-js) :is(.sph__ui, .sph__foot) { display: none; }
+
+  /* Visionneuse : la photo en grand, avec légende, précédente / suivante et Fermer. */
+  .lb { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(0, 0, 0, 0.94); color: #fff; cursor: auto; user-select: text; }
+  .lb[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  .lb::backdrop { background: #000; }
+  .lb__img { width: 100%; height: 100%; min-height: 0; object-fit: contain; padding: 4.25rem 0.75rem 0.5rem; }
+  .lb__bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding: 0.75rem var(--side) 1.25rem; }
+  .lb__cap { display: grid; gap: 0.15rem; font-size: 1rem; }
+  .lb__cap .muted { color: rgba(255, 255, 255, 0.78); font-size: 0.875rem; }
+  .lb__t { text-transform: uppercase; letter-spacing: var(--tr-caps-l); }
+  .lb .tlink { display: inline-flex; align-items: center; min-height: 44px; }
+  .lb__btn { position: absolute; display: inline-grid; place-items: center; min-width: 48px; height: 48px; padding: 0 16px; border-radius: 999px; background: rgba(0, 0, 0, 0.6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5); color: #fff; font-size: 0.875rem; letter-spacing: var(--tr-caps-l); text-transform: uppercase; }
+  .lb__btn:hover { background: #fff; color: #000; }
+  .lb__close { top: 0.75rem; right: 0.75rem; }
+  .lb__prev { left: 0.75rem; top: 50%; translate: 0 -50%; }
+  .lb__next { right: 0.75rem; top: 50%; translate: 0 -50%; }
+  .lb__prev span, .lb__next span { font-size: 1.15rem; line-height: 1; }
 </style>
 
 <script>
@@ -250,6 +305,38 @@ const imgs = await Promise.all(
     let hovering = false, dragging = false, moved = 0, visible = true;
     let lastX = 0, lastY = 0, lastScroll = scrollY;
     let R = 1;
+    // Téléphone : grille simple, la sphère ne tourne pas.
+    const flat = matchMedia('(max-width: 640px)');
+    const resetTiles = () => tiles.forEach((el) => { el.style.transform = ''; el.style.opacity = ''; el.style.zIndex = ''; });
+    flat.addEventListener('change', resetTiles);
+
+    // Visionneuse (photo agrandie)
+    const lb = root.querySelector<HTMLDialogElement>('[data-lb]')!;
+    const lbImg = lb.querySelector<HTMLImageElement>('[data-lb-img]')!;
+    const lbT = lb.querySelector<HTMLElement>('[data-lb-t]')!;
+    const lbC = lb.querySelector<HTMLElement>('[data-lb-c]')!;
+    const lbMore = lb.querySelector<HTMLAnchorElement>('[data-lb-more]')!;
+    let lbI = 0;
+    const lbShow = (i: number) => {
+      lbI = ((i % n) + n) % n;
+      const t = tiles[lbI];
+      lbImg.src = t.dataset.full || '';
+      lbImg.alt = t.querySelector('img')?.alt || '';
+      lbT.textContent = t.dataset.title || '';
+      lbC.textContent = t.dataset.cap || '';
+      lbMore.href = t.getAttribute('href') || '#';
+    };
+    const lbOpen = (i: number) => { lbShow(i); if (!lb.open) lb.showModal(); };
+    lb.querySelector('[data-lb-close]')!.addEventListener('click', () => lb.close());
+    lb.querySelector('[data-lb-prev]')!.addEventListener('click', () => lbShow(lbI - 1));
+    lb.querySelector('[data-lb-next]')!.addEventListener('click', () => lbShow(lbI + 1));
+    lb.addEventListener('click', (e) => { if (e.target === lb || e.target === lbImg) lb.close(); });
+    lb.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') lbShow(lbI + 1);
+      if (e.key === 'ArrowLeft') lbShow(lbI - 1);
+      e.stopPropagation();
+    });
+    lb.addEventListener('close', () => tiles[lbI].focus({ preventScroll: true }));
 
     const size = () => {
       const W = root.clientWidth, H = root.clientHeight;
@@ -260,7 +347,7 @@ const imgs = await Promise.all(
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(root);
 
     const frame = () => {
-      if (visible) {
+      if (visible && !flat.matches && !lb.open) {
         const target = hovering || !auto ? 0 : 0.0016;
         fz += ((focus >= 0 && !auto ? 1 : 0) - fz) * 0.08;
         if (aiming && !dragging) {
@@ -385,7 +472,10 @@ const imgs = await Promise.all(
     tiles.forEach((tile, i) => {
       tile.addEventListener('click', (e) => {
         if (moved > 8) return;
-        if (focus !== i || auto) { e.preventDefault(); center(i); }
+        e.preventDefault();
+        // Téléphone : un toucher agrandit. Sphère : 1er clic = centrer, 2e clic = agrandir.
+        if (flat.matches || (focus === i && !auto)) lbOpen(i);
+        else center(i);
       });
     });
 

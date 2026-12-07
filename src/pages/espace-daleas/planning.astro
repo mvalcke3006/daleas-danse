@@ -14,7 +14,7 @@ const entries: Entry[] = teachers.flatMap((t) => t.classes.map((c) => ({ ...c, w
 const byDay = days.map((day) => ({
   day,
   entries: entries.filter((e) => e.day === day).sort((a, b) => a.start.localeCompare(b.start)),
-}));
+})).filter((d) => d.entries.length); // les jours sans cours ne sont pas affichés
 ---
 <Base
   title="Planning"
@@ -31,12 +31,13 @@ const byDay = days.map((day) => ({
       <a href="/yoga-annecy/" class="tlink">sa page Yoga</a>.
     </p>
 
-    <div class="pl">
+    {byDay.length === 0 && <p class="chip">Planning à compléter</p>}
+    <div class="pl" style={`--n:${byDay.length}`}>
       {byDay.map((d) => (
         <div class="pl__day">
           <p class="pl__dname">{d.day}</p>
           <ul>
-            {d.entries.length ? d.entries.map((e) => (
+            {d.entries.map((e) => (
               <li>
                 <a href={e.href} class="pl__slot">
                   <span class="pl__time">{e.start} – {e.end}</span>
@@ -44,7 +45,7 @@ const byDay = days.map((day) => ({
                   <span class="pl__w">{e.who}</span>
                 </a>
               </li>
-            )) : <li class="pl__empty label">Créneaux à venir</li>}
+            ))}
           </ul>
         </div>
       ))}
@@ -54,14 +55,14 @@ const byDay = days.map((day) => ({
 
 <style>
   .pl__note { max-width: 44rem; margin-bottom: 2rem; }
-  .pl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .pl { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 10px; }
   .pl__dname { padding-bottom: 0.75rem; margin-bottom: 0.75rem; border-bottom: 1px solid var(--ink); font-size: clamp(1.1rem, 1.6vw, 1.4rem); font-weight: 300; text-transform: uppercase; letter-spacing: var(--tr-h3); }
   .pl__day ul { display: grid; gap: 6px; }
   .pl__slot { display: grid; gap: 0.2rem; padding: 0.75rem 0.85rem; border-radius: 4px; background: var(--surface); border-left: 2px solid var(--ink); transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out); }
   .pl__slot:hover { background: var(--plum); color: #fff; }
-  .pl__time { font-size: 12px; letter-spacing: var(--tr-caps); font-variant-numeric: tabular-nums; }
-  .pl__t { font-size: 15px; font-weight: 500; line-height: 1.25; }
-  .pl__w { font-size: 13px; opacity: 0.75; line-height: 1.35; }
+  .pl__time { font-size: max(0.75rem, var(--fs-min)); letter-spacing: var(--tr-caps); font-variant-numeric: tabular-nums; }
+  .pl__t { font-size: 0.9375rem; font-weight: 500; line-height: 1.25; }
+  .pl__w { font-size: max(0.8125rem, var(--fs-min)); opacity: 0.75; line-height: 1.35; }
   .pl__empty { display: grid; place-items: center; min-height: 9rem; border-radius: 4px; color: var(--fg-muted); background: repeating-linear-gradient(135deg, var(--surface) 0 12px, transparent 12px 24px); }
   @media (max-width: 1000px) { .pl { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; } }
   @media (max-width: 560px) { .pl { grid-template-columns: 1fr; } .pl__empty { min-height: 4rem; } }

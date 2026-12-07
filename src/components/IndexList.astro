@@ -43,7 +43,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     transition: color 0.45s var(--ease-out);
   }
   .ix__n, .ix__m {
-    font-size: 12px;
+    font-size: max(0.75rem, var(--fs-min));
     line-height: 1.4;
     letter-spacing: var(--tr-caps);
     text-transform: uppercase;
@@ -55,7 +55,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .ix__t {
     display: inline-block;
     font-size: clamp(2.4rem, 6.6vw, 6.8rem);
-    font-weight: 200;
+    font-weight: 300;
     line-height: 0.98;
     letter-spacing: var(--tr-h1);
     text-transform: uppercase;

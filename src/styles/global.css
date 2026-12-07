@@ -59,6 +59,9 @@
   --side: clamp(1.25rem, 4vw, 3.5rem);
   --max: 1360px;
   --section: clamp(5rem, 11vw, 9rem);
+
+  /* Plancher des petits textes (étiquettes, horaires…) : 14 px sur téléphone, voir plus bas. */
+  --fs-min: 0px;
 }
 
 @media (min-width: 1800px) {
@@ -66,18 +69,19 @@
 }
 @media (min-width: 2400px) {
   :root { --max: 2000px; }
-  body { font-size: 17px; }
+  html { font-size: 106.25%; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+/* Pas de taille en px sur html/body : le site suit la taille de texte choisie dans le navigateur. */
+html { font-size: 100%; -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
   background: transparent;
   color: var(--ink);
   font-family: var(--text);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 400;
   line-height: 1.7;
   letter-spacing: var(--tr-body);
@@ -111,7 +115,7 @@ h1, h2, h3, h4 { font-weight: inherit; font-size: inherit; }
 .muted { color: var(--fg-muted); }
 
 .label {
-  font-size: 12px;
+  font-size: max(0.75rem, var(--fs-min));
   line-height: 1.5;
   font-weight: 400;
   text-transform: uppercase;
@@ -121,7 +125,7 @@ h1, h2, h3, h4 { font-weight: inherit; font-size: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 12px;
+  font-size: max(0.75rem, var(--fs-min));
   line-height: 1.4;
   font-weight: 400;
   letter-spacing: var(--tr-caps);
@@ -149,7 +153,7 @@ h1, h2, h3, h4 { font-weight: inherit; font-size: inherit; }
 
 .xl {
   font-family: var(--text);
-  font-weight: 200;
+  font-weight: 300;
   text-transform: uppercase;
   letter-spacing: var(--tr-display);
   line-height: 0.92;
@@ -157,7 +161,7 @@ h1, h2, h3, h4 { font-weight: inherit; font-size: inherit; }
 }
 
 .lead { font-size: clamp(1.15rem, 1.5vw, 1.4rem); line-height: 1.48; letter-spacing: var(--tr-lead); }
-.prose { font-size: 16px; line-height: 1.72; }
+.prose { font-size: 1rem; line-height: 1.72; }
 .prose p + p { margin-top: 1em; }
 .prose em { font-style: italic; }
 
@@ -169,7 +173,7 @@ h1, h2, h3, h4 { font-weight: inherit; font-size: inherit; }
   border-radius: 3px;
   background: var(--ink);
   color: var(--white);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 400; text-transform: uppercase;
   line-height: 1.2;
   letter-spacing: var(--tr-caps-l);
@@ -198,7 +202,7 @@ h1, h2, h3, h4 { font-weight: inherit; font-size: inherit; }
   border-radius: 3px;
   background: var(--chip-bg);
   color: var(--fg);
-  font-size: 12px;
+  font-size: max(0.75rem, var(--fs-min));
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: var(--tr-caps);
@@ -208,7 +212,7 @@ h1, h2, h3, h4 { font-weight: inherit; font-size: inherit; }
 
 .tlink {
   font-weight: 400; text-transform: uppercase;
-  font-size: 13px;
+  font-size: max(0.8125rem, var(--fs-min));
   letter-spacing: var(--tr-caps);
   background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
   padding-bottom: 3px;
@@ -219,7 +223,9 @@ h1, h2, h3, h4 { font-weight: inherit; font-size: inherit; }
 .media { position: relative; overflow: hidden; background: var(--placeholder); }
 .media img { width: 100%; height: 100%; object-fit: cover; }
 
-[data-reveal] {
+/* Le contenu n'est masqué pour l'animation que si le JavaScript tourne (classe « js » sur <html>).
+   Sans JS, ou s'il plante (retour à « no-js » après 3 s, voir Base.astro), tout reste visible. */
+.js [data-reveal] {
   opacity: 0;
   transform: translateY(18px);
   filter: blur(6px);
@@ -229,17 +235,17 @@ h1, h2, h3, h4 { font-weight: inherit; font-size: inherit; }
     filter 0.9s var(--ease-out);
   transition-delay: var(--d, 0s);
 }
-[data-reveal].is-in { opacity: 1; transform: none; filter: none; }
+.js [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
 
-[data-clip] {
+.js [data-clip] {
   clip-path: inset(14% 8% 14% 8% round 6px);
   transition: clip-path 1.4s var(--ease-expo);
 }
-[data-clip] img { transform: scale(1.18); filter: blur(10px); transition: transform 1.8s var(--ease-expo), filter 1.2s var(--ease-out); }
-[data-clip].is-in { clip-path: inset(-80px -80px -80px -80px); }
-[data-clip].is-in img { transform: none; filter: none; }
+.js [data-clip] img { transform: scale(1.18); filter: blur(10px); transition: transform 1.8s var(--ease-expo), filter 1.2s var(--ease-out); }
+.js [data-clip].is-in { clip-path: inset(-80px -80px -80px -80px); }
+.js [data-clip].is-in img { transform: none; filter: none; }
 
-.no-js [data-reveal], .no-js [data-clip], .no-js [data-clip] img { opacity: 1; transform: none; filter: none; clip-path: none; }
+html.no-js .manif .w, html.no-js .sw__i { opacity: 1; filter: none; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -248,7 +254,7 @@ h1, h2, h3, h4 { font-weight: inherit; font-size: inherit; }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  [data-reveal], [data-clip], [data-clip] img { opacity: 1; transform: none; filter: none; clip-path: none; }
+  .js [data-reveal], .js [data-clip], .js [data-clip] img { opacity: 1; transform: none; filter: none; clip-path: none; }
 }
 
 .sec { padding-block: var(--section); }
@@ -434,7 +440,7 @@ html { background: var(--paper); color-scheme: light; }
 
 .mag { transition: translate 0.6s var(--ease-expo), background-color 0.35s var(--ease-out), transform 0.2s var(--ease-out), background-size 0.5s var(--ease-in-out); }
 
-.is-split[data-reveal] { opacity: 1; filter: none; transform: none; }
+.js .is-split[data-reveal] { opacity: 1; filter: none; transform: none; }
 .sw { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.12em 0.04em 0.06em; margin: -0.12em -0.04em -0.06em; }
 .sw__i {
   display: inline-block;
@@ -499,6 +505,29 @@ html[data-theme='dark'] ::selection { background: var(--ink); color: var(--paper
 .grain, .lightfx, .bglight__spot, .bglight::before, .bglight::after, .on-black.stage::before, .on-black.stage::after { display: none; }
 
 @media (max-width: 700px) {
-  :root { --section: 3.75rem; }
+  /* Téléphone : petits textes à 14 px minimum, majuscules moins espacées. */
+  :root { --section: 3.75rem; --fs-min: 0.875rem; --tr-caps: 0.05em; --tr-caps-l: 0.035em; }
+  .chip { white-space: normal; }
   .lead { font-size: 1.08rem; }
+}
+
+/* Impression : tout le contenu visible, noir sur blanc, sans en-tête, menu ni décors. */
+@media print {
+  :root, html[data-theme='dark'] {
+    --paper: #fff; --white: #fff; --ink: #000; --black: #000; --muted: #333; --plum: #000;
+    --line: rgba(0, 0, 0, 0.3); --surface: transparent; --placeholder: #eee;
+    --rev-muted: #333; --rev-rule: rgba(0, 0, 0, 0.3); --rev-chip: transparent;
+    color-scheme: light;
+  }
+  html, body { background: #fff !important; color: #000 !important; }
+  .nav, .menu, .skip, .edge, .bglight, .lightfx, .grain, .cur, .pg-defs, .theme-veil, .ix__float, .marq { display: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; text-shadow: none !important; }
+  [data-reveal], [data-clip], [data-clip] img, .sw__i, .manif .w { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
+  main { filter: none !important; opacity: 1 !important; }
+  .on-black, .on-black.stage { background: #fff !important; color: #000 !important; --fg: #000; --fg-muted: #333; --rule: rgba(0, 0, 0, 0.3); --bg: #fff; }
+  .btn, .on-black .btn { background: none !important; color: #000 !important; border: 1px solid #000; }
+  .sec { padding-block: 1.5rem; }
+  a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 0.75em; text-transform: none; letter-spacing: 0; word-break: break-all; }
+  h1, h2, h3, .h1, .h2, .h3 { break-after: avoid; }
+  li, article, .card, .pcard { break-inside: avoid; }
 }

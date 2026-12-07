@@ -113,7 +113,7 @@ const finder = ages.map((a) => {
           { label: 'Stages', meta: stageMeta, href: '/stages/', img: alain, pos: '50% 30%' },
           { label: 'Yoga', meta: 'Viniyoga avec Maryse', href: '/yoga-annecy/', img: yoga },
           { label: 'Location', meta: 'Daléas Location', href: '/espace-daleas-location-de-salles-annecy/', img: atelier, pos: '30% 60%' },
-          { label: 'Galerie', meta: 'La sphère en 3D', href: '/galerie/', img: sp5 },
+          { label: 'Galerie', meta: 'Cours, stages et spectacle en photos', href: '/galerie/', img: sp5 },
           { label: 'Contact', meta: 'Diane & Delphine', href: '/contact-tel/', img: team, pos: '40% 45%' },
         ]}
       />
@@ -161,7 +161,7 @@ const finder = ages.map((a) => {
   .marq { overflow: hidden; padding: clamp(1rem, 3vw, 2rem) 0 clamp(2.5rem, 6vw, 4.5rem); }
   .marq__track { display: flex; width: max-content; will-change: transform; }
   .marq__set { display: flex; align-items: center; flex-shrink: 0; }
-  .marq__w { font-size: clamp(2.6rem, 7vw, 7rem); font-weight: 200; line-height: 1; letter-spacing: var(--tr-display); text-transform: uppercase; white-space: nowrap; padding-inline: clamp(1rem, 2.4vw, 2.2rem); }
+  .marq__w { font-size: clamp(2.6rem, 7vw, 7rem); font-weight: 300; line-height: 1; letter-spacing: var(--tr-display); text-transform: uppercase; white-space: nowrap; padding-inline: clamp(1rem, 2.4vw, 2.2rem); }
   .marq__w:nth-child(4n + 3) { font-style: italic; font-weight: 300; }
   .marq__dot { width: clamp(10px, 1.1vw, 16px); aspect-ratio: 1; border-radius: 50%; background: var(--ink); flex-shrink: 0; }
 
@@ -186,7 +186,7 @@ const finder = ages.map((a) => {
     z-index: 1;
     margin: 0;
     font-size: clamp(1.6rem, 7.2vw, 8rem);
-    font-weight: 200;
+    font-weight: 300;
     line-height: 1;
     letter-spacing: calc(var(--tr-display) + var(--p) * 0.35em);
     text-transform: uppercase;
@@ -199,7 +199,7 @@ const finder = ages.map((a) => {
   .expand__w--l { right: calc(100% - (1 - var(--p)) * 24%); padding-right: clamp(0.75rem, 1.6vw, 1.75rem); }
   .expand__w--r { left: calc(100% - (1 - var(--p)) * 24%); padding-left: clamp(0.75rem, 1.6vw, 1.75rem); }
   .expand__caption { position: absolute; left: var(--side); right: var(--side); bottom: calc(clamp(70px, 13vh, 150px) + 0.5rem); opacity: clamp(0, calc((var(--p) - 0.6) * 4), 1); }
-  .expand__caption .chip { --chip-bg: var(--white); color: var(--ink); font-size: 14px; padding: 11px 16px; border-radius: 999px; white-space: normal; max-width: 100%; line-height: 1.35; }
+  .expand__caption .chip { --chip-bg: var(--white); color: var(--ink); font-size: 0.875rem; padding: 11px 16px; border-radius: 999px; white-space: normal; max-width: 100%; line-height: 1.35; }
 
   .hub-intro { padding: var(--section) 0; }
   .manif {
@@ -220,9 +220,9 @@ const finder = ages.map((a) => {
   .finder__list li + li { border-left: 1px solid var(--line); }
   .finder__a { display: flex; flex-direction: column; gap: 0.75rem; height: 100%; padding: 1.25rem clamp(1rem, 2vw, 1.75rem) 1.5rem; transition: color 0.35s var(--ease-out), background-color 0.35s var(--ease-out); }
   .finder__list li:first-child .finder__a { padding-left: 0; }
-  .finder__t { font-size: clamp(2rem, 3.6vw, 3.4rem); font-weight: 200; line-height: 0.95; letter-spacing: var(--tr-h1); text-transform: uppercase; margin-top: clamp(1.5rem, 4vw, 3rem); }
-  .finder__d { font-size: 14px; color: var(--fg-muted); }
-  .finder__go { margin-top: auto; display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: var(--tr-caps); text-transform: uppercase; }
+  .finder__t { font-size: clamp(2rem, 3.6vw, 3.4rem); font-weight: 300; line-height: 0.95; letter-spacing: var(--tr-h1); text-transform: uppercase; margin-top: clamp(1.5rem, 4vw, 3rem); }
+  .finder__d { font-size: 0.875rem; color: var(--fg-muted); }
+  .finder__go { margin-top: auto; display: inline-flex; align-items: center; gap: 10px; font-size: max(0.75rem, var(--fs-min)); letter-spacing: var(--tr-caps); text-transform: uppercase; }
   .finder__go::after { content: ''; width: 7px; height: 7px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; rotate: 45deg; transition: translate 0.4s var(--ease-out); }
   .finder__a:hover { color: var(--plum); }
   .finder__a:hover .finder__d { color: currentColor; }

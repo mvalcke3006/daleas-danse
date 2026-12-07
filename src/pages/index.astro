@@ -3,7 +3,7 @@
 import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import fullLogo from '../assets/img/logo-emblem.png';
-import { site } from '../data/site';
+import { site, tel } from '../data/site';
 import { brandList, type BrandKey } from '../data/brands';
 import { img } from '../data/images';
 
@@ -61,7 +61,11 @@ const blocks = await Promise.all(
     </nav>
 
     <footer class="pt__foot label">
-      <span>{site.address.venue} — {site.address.street}, {site.address.zip} {site.address.city}</span>
+      <span>Les 3 univers sont à la même adresse : {site.address.venue} — {site.address.street}, {site.address.zip} {site.address.city}</span>
+      <span class="pt__tels">
+        {site.teachers.map((t) => <a href={tel(t.phone)}>École · {t.name} {t.phone}</a>)}
+        <a href={tel(site.rentalPhone)}>Espace & location {site.rentalPhone}</a>
+      </span>
       <a href="/mentions-legales/">Mentions légales</a>
     </footer>
   </div>
@@ -137,7 +141,7 @@ const blocks = await Promise.all(
     white-space: nowrap;
   }
   .pt__ch { display: inline-block; animation: pt-up 0.9s var(--ease-expo) both; animation-delay: calc(0.55s + var(--i) * 0.12s + var(--j) * 22ms); }
-  .pt__pitch { max-width: 24rem; font-size: 15px; line-height: 1.45; opacity: 0.92; }
+  .pt__pitch { max-width: 24rem; font-size: 0.9375rem; line-height: 1.45; opacity: 0.92; }
   .pt__go {
     display: inline-flex;
     align-items: center;
@@ -148,7 +152,7 @@ const blocks = await Promise.all(
     border-radius: 999px;
     background: #fff;
     color: #0b0b0c;
-    font-size: 13px;
+    font-size: max(0.8125rem, var(--fs-min));
     letter-spacing: var(--tr-caps-l);
     text-transform: uppercase;
     text-shadow: none;
@@ -166,22 +170,21 @@ const blocks = await Promise.all(
   }
 
   .pt__foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding: 1rem var(--side); color: #4a4a4f; }
+  .pt__foot a { display: inline-flex; align-items: center; min-height: 44px; }
   .pt__foot a:hover { color: #000; }
+  .pt__tels { display: flex; flex-wrap: wrap; gap: 0 1.5rem; font-variant-numeric: tabular-nums; }
 
   @keyframes pt-rise { from { opacity: 0; transform: translateY(48px); clip-path: inset(30% 0 0 0 round 6px); } to { clip-path: inset(0 0 0 0 round 6px); } }
   @keyframes pt-up { from { transform: translateY(105%); } }
 
-  @media (max-width: 1200px) {
-    .pt__pitch { display: none; }
-  }
-
   /* Tablette et téléphone : blocs l'un sous l'autre */
   @media (max-width: 800px) {
     .pt__hint { display: none; }
+    .pt__n { display: none; } /* blocs bas : le numéro chevauchait l'étiquette */
     .pt__blocks { flex-direction: column; }
     .pt__col { flex: none; }
     .pt__b { min-height: clamp(200px, 30svh, 300px); }
-    .pt__pitch { display: block; font-size: 14px; }
+    .pt__pitch { font-size: 0.875rem; }
     .pt__shade { background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.6) 50%, rgba(0, 0, 0, 0.82) 100%); }
     .pt__word { font-size: clamp(1.8rem, 8.4vw, 3rem); }
     .pt__go { margin-top: 0.2rem; }

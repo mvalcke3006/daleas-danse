@@ -51,7 +51,7 @@ export const brands: Record<BrandKey, Brand> = {
     key: 'espace',
     name: 'Espace Daléas',
     tagline: 'Lieu de pratiques',
-    pitch: 'Les professeurs qui enseignent dans nos studios : leurs pratiques, leurs cours, leurs contacts.',
+    pitch: 'Pilates, Feldenkrais, Tai Chi, Biodanza, yoga… avec les professeurs qui enseignent dans nos studios.',
     home: '/espace-daleas/',
     accent: '#88186b',
     homeImg: 'ecoleAdultes',

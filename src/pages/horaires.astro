@@ -149,16 +149,19 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .hh__t {
     margin: clamp(1rem, 2vw, 2rem) 0 clamp(1.5rem, 3vw, 2.5rem) -0.06em;
     font-size: clamp(4rem, 17vw, 17rem);
-    font-weight: 200;
+    font-weight: 300;
     line-height: 0.8;
     letter-spacing: var(--tr-display);
     text-transform: uppercase;
   }
   .hh__row { display: grid; grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: end; padding-bottom: 1.25rem; border-bottom: 1px solid var(--ink); }
-  .hh__filters { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 18px; }
+  .hh__filters { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 18px; }
   .hf-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     padding: 4px 0;
-    font-size: 12px;
+    font-size: max(0.75rem, var(--fs-min));
     letter-spacing: var(--tr-caps);
     text-transform: uppercase;
     color: var(--fg-muted);
@@ -166,7 +169,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     transition: color 0.3s var(--ease-out), background-size 0.5s var(--ease-expo);
   }
   .hf-chip:hover { color: var(--plum); }
-  .hf-chip small { font-size: 10px; letter-spacing: 0.04em; opacity: 0.7; margin-left: 4px; }
+  .hf-chip small { font-size: max(0.625rem, var(--fs-min)); letter-spacing: 0.04em; opacity: 0.7; margin-left: 4px; }
   .hh__q { margin-right: 6px; }
   .hf-chip[aria-pressed='true'] { color: var(--fg); background-size: 100% 1px; }
 
@@ -180,8 +183,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
     padding-bottom: var(--section);
   }
   .agenda__hours { position: relative; margin-top: 3rem; height: calc(var(--rows) * var(--hh)); }
-  .agenda__hours span { position: absolute; top: calc(var(--h) * var(--hh)); left: 0; translate: 0 -50%; font-size: 11px; letter-spacing: var(--tr-caps); color: var(--fg-muted); font-variant-numeric: tabular-nums; }
-  .agenda__day { height: 3rem; display: flex; align-items: flex-start; gap: 8px; font-size: 12px; letter-spacing: var(--tr-caps); text-transform: uppercase; }
+  .agenda__hours span { position: absolute; top: calc(var(--h) * var(--hh)); left: 0; translate: 0 -50%; font-size: max(0.6875rem, var(--fs-min)); letter-spacing: var(--tr-caps); color: var(--fg-muted); font-variant-numeric: tabular-nums; }
+  .agenda__day { height: 3rem; display: flex; align-items: flex-start; gap: 8px; font-size: max(0.75rem, var(--fs-min)); letter-spacing: var(--tr-caps); text-transform: uppercase; }
   .agenda__day em { display: none; font-style: normal; color: var(--fg-muted); }
   .agenda__col.is-today .agenda__day em { display: inline; }
   .agenda__col.is-today .agenda__day span { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
@@ -203,7 +206,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     border-radius: 3px;
     background: var(--ink);
     color: var(--paper);
-    font-size: 11px;
+    font-size: max(0.6875rem, var(--fs-min));
     line-height: 1.25;
     transition: background-color 0.3s var(--ease-out), opacity 0.4s var(--ease-out), transform 0.5s var(--ease-expo);
   }
@@ -228,17 +231,17 @@ const pad = (n: number) => String(n).padStart(2, '0');
     pointer-events: none;
   }
   .agenda__now.is-on { display: block; }
-  .agenda__now span { position: absolute; left: -3.5rem; top: 0; translate: 0 -50%; padding: 1px 4px; border-radius: 2px; background: var(--fg); color: var(--paper); font-size: 10px; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+  .agenda__now span { position: absolute; left: -3.5rem; top: 0; translate: 0 -50%; padding: 1px 4px; border-radius: 2px; background: var(--fg); color: var(--paper); font-size: max(0.625rem, var(--fs-min)); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
 
   .days { display: none; }
   .days__d { padding: 1.25rem 0; border-top: 1px solid var(--line); }
   .days__d.is-today .days__name::after { content: ' — aujourd’hui'; color: var(--fg-muted); }
   .days__name { margin-bottom: 0.75rem; font-size: 1.75rem; font-weight: 300; text-transform: uppercase; letter-spacing: var(--tr-h2); }
-  .days li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0 1rem; padding: 0.5rem 0; font-size: 14px; }
-  .days li .muted { grid-column: 2; font-size: 13px; }
+  .days li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0 1rem; padding: 0.5rem 0; font-size: 0.875rem; }
+  .days li .muted { grid-column: 2; font-size: max(0.8125rem, var(--fs-min)); }
   .days__time { grid-row: span 2; font-variant-numeric: tabular-nums; }
-  .days__btn { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0 1rem; width: 100%; text-align: left; text-transform: none; letter-spacing: inherit; font-size: 14px; }
-  .days__btn .muted { grid-column: 2; font-size: 13px; }
+  .days__btn { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0 1rem; width: 100%; text-align: left; text-transform: none; letter-spacing: inherit; font-size: 0.875rem; }
+  .days__btn .muted { grid-column: 2; font-size: max(0.8125rem, var(--fs-min)); }
   .days li { display: block; padding: 0.5rem 0; }
 
   .sheet { position: fixed; inset: 0; z-index: 70; }
@@ -259,13 +262,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
     border-left: 1px solid var(--ink);
     animation: sh-in 0.7s var(--ease-expo);
   }
-  .sheet__close { align-self: flex-end; display: inline-flex; gap: 8px; align-items: center; font-size: 12px; letter-spacing: var(--tr-caps); text-transform: uppercase; }
-  .sheet__close span { font-size: 18px; line-height: 1; }
+  .sheet__close { align-self: flex-end; display: inline-flex; gap: 8px; align-items: center; font-size: max(0.75rem, var(--fs-min)); letter-spacing: var(--tr-caps); text-transform: uppercase; }
+  .sheet__close span { font-size: 1.125rem; line-height: 1; }
   .sheet__close:hover { color: var(--plum); }
-  .sheet__t { font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 200; line-height: 0.95; letter-spacing: var(--tr-h1); text-transform: uppercase; }
+  .sheet__t { font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 300; line-height: 0.95; letter-spacing: var(--tr-h1); text-transform: uppercase; }
   .sheet__block { padding-top: 1rem; border-top: 1px solid var(--line); display: grid; gap: 0.5rem; }
   .sheet__aud { font-size: 1.2rem; font-weight: 300; text-transform: uppercase; letter-spacing: var(--tr-h3); }
-  .sheet__slots :global(li) { display: grid; grid-template-columns: 6.5rem 7rem 1fr; gap: 0.75rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .sheet__slots :global(li) { display: grid; grid-template-columns: 6.5rem 7rem 1fr; gap: 0.75rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); font-size: 0.875rem; }
   .sheet__slots :global(li span:first-child) { text-transform: capitalize; }
   .sheet__slots :global(li.is-cur) { color: var(--plum); }
   .sheet__cta { margin-top: auto; padding-top: 1.5rem; }

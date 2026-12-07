@@ -93,7 +93,7 @@ const breadcrumb = crumbs.length
     <meta name="twitter:image:alt" content={ogAlt} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     {breadcrumb && <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />}
-    <script is:inline>document.documentElement.classList.replace('no-js', 'js');try{if(localStorage.getItem('dd-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+    <script is:inline>document.documentElement.classList.replace('no-js', 'js');setTimeout(function(){var h=document.documentElement;if(!h.classList.contains('is-loaded'))h.classList.replace('js','no-js')},3000);try{if(localStorage.getItem('dd-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
   </head>
   <body>
     <svg class="pg-defs" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0">
@@ -335,7 +335,7 @@ const breadcrumb = crumbs.length
         -webkit-backdrop-filter: blur(8px);
         backdrop-filter: blur(8px);
         color: #fff;
-        font-size: 12px;
+        font-size: max(0.75rem, var(--fs-min));
         letter-spacing: var(--tr-caps);
         text-transform: uppercase;
         scale: 0.2;

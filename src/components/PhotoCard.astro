@@ -1,5 +1,5 @@
 ---
-// Carte photo cliquable (professeurs, studios). Sans photo : cadre « photo à venir ».
+// Carte photo cliquable (professeurs, studios). Sans photo : carte texte seule, sans grand cadre vide.
 import { Image } from 'astro:assets';
 import { img } from '../data/images';
 
@@ -15,16 +15,15 @@ interface Props {
 }
 const { href, photo, pos = '50% 40%', label, title, meta, todo, ratio = '4 / 5' } = Astro.props;
 ---
-<a href={href} class:list={['pc', todo && 'pc--todo']} data-reveal>
-  <span class="pc__img tile__img" style={`aspect-ratio:${ratio}`}>
-    {photo ? (
+<a href={href} class:list={['pc', todo && 'pc--todo', !photo && 'pc--text']} data-reveal>
+  {photo && (
+    <span class="pc__img tile__img" style={`aspect-ratio:${ratio}`}>
       <Image src={img(photo)} alt="" widths={[400, 700]} sizes="(max-width: 700px) 100vw, 33vw" style={`object-position:${pos}`} />
-    ) : (
-      <span class="pc__empty label">Photo à venir</span>
-    )}
-    {todo && <span class="chip pc__todo">À compléter</span>}
-  </span>
+      {todo && <span class="chip pc__todo">À compléter</span>}
+    </span>
+  )}
   <span class="pc__cap">
+    {!photo && todo && <span class="chip">À compléter</span>}
     <span class="label muted">{label}</span>
     <span class="pc__t">{title}</span>
     {meta && <span class="pc__m">{meta}</span>}
@@ -35,18 +34,12 @@ const { href, photo, pos = '50% 40%', label, title, meta, todo, ratio = '4 / 5' 
   .pc { display: grid; gap: 0.9rem; }
   .pc__img { display: block; border-radius: 4px; }
   .pc__img :global(img) { position: absolute; inset: 0; }
-  .pc__empty {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    color: var(--fg-muted);
-    background: repeating-linear-gradient(135deg, var(--surface) 0 14px, transparent 14px 28px);
-  }
+  .pc--text { align-content: start; padding-top: 1rem; border-top: 1px solid var(--ink); }
+  .pc--text .pc__cap { gap: 0.5rem; justify-items: start; }
   .pc__todo { position: absolute; top: 10px; left: 10px; z-index: 2; --chip-bg: #fff; color: #000; }
   .pc__cap { display: grid; gap: 0.3rem; }
   .pc__t { font-size: clamp(1.3rem, 2vw, 1.75rem); font-weight: 300; line-height: 1.1; letter-spacing: var(--tr-h3); text-transform: uppercase; transition: color 0.3s var(--ease-out); }
-  .pc__m { font-size: 14px; color: var(--fg-muted); }
+  .pc__m { font-size: 0.875rem; color: var(--fg-muted); }
   .pc:hover .pc__t { color: var(--plum); }
   .pc--todo .pc__t { color: var(--fg-muted); }
 </style>

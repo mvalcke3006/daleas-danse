@@ -20,6 +20,10 @@ const address = `${site.address.street}, ${site.address.zip} ${site.address.city
         <span class="ct__num" data-fitnum>{t.phone}</span>
       </a>
     ))}
+    <a href={`mailto:${site.email}`} class="ct__row ct__row--mail" data-reveal style="--d:.2s">
+      <span class="ct__who"><span class="label">E-mail de l’école</span><span class="label muted">Cours & stages — écrire</span></span>
+      <span class="ct__mail">{site.email}</span>
+    </a>
   </section>
 
   <Inscription />
@@ -58,12 +62,13 @@ const address = `${site.address.street}, ${site.address.zip} ${site.address.city
   .ct__num {
     display: inline-block;
     font-size: 15vw;
-    font-weight: 200;
+    font-weight: 300;
     line-height: 0.82;
     letter-spacing: -0.035em;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
+  .ct__mail { display: block; font-size: clamp(1.4rem, 5.6vw, 4.5rem); font-weight: 300; line-height: 1; letter-spacing: var(--tr-h1); overflow-wrap: anywhere; }
   .ct__row:hover { color: var(--plum); }
 
   .ct-info { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem clamp(1.5rem, 4vw, 4rem); }

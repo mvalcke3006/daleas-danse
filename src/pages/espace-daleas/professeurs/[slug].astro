@@ -16,14 +16,12 @@ const others = teachers.filter((o) => o.slug !== t.slug).slice(0, 3);
 <Base title={t.name} description={`${t.name}, ${t.discipline} à l’Espace Daléas, Annecy. ${t.short}`} brand="espace">
   <TitleHero title={t.name} accent={t.org ? `${t.discipline} · ${t.org}` : t.discipline} left="Espace Daléas" right="Professeur" />
 
-  <section class="wrap sec sec--tight tp">
-    <div class="tp__photo" data-clip>
-      {t.img ? (
+  <section class:list={['wrap sec sec--tight tp', !t.img && 'tp--solo']}>
+    {t.img && (
+      <div class="tp__photo" data-clip>
         <Image src={img(t.img)} alt={`Portrait de ${t.name}`} widths={[500, 900]} sizes="(max-width: 900px) 100vw, 40vw" style={`object-position:${t.pos ?? '50% 35%'}`} />
-      ) : (
-        <span class="tp__empty label">Photo à venir</span>
-      )}
-    </div>
+      </div>
+    )}
     <div class="tp__txt">
       {t.todo && <p class="chip">Fiche à compléter</p>}
       {t.check && <p class="chip tp__check">À confirmer : {t.check}</p>}
@@ -74,7 +72,8 @@ const others = teachers.filter((o) => o.slug !== t.slug).slice(0, 3);
   .tp { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: start; }
   .tp__photo { position: sticky; top: 7rem; aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden; background: var(--placeholder); }
   .tp__photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .tp__empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--fg-muted); background: repeating-linear-gradient(135deg, var(--surface) 0 14px, transparent 14px 28px); }
+  /* Pas de photo : pas de grand cadre vide, le texte prend la place. */
+  .tp--solo { grid-template-columns: minmax(0, 52rem); }
   .tp__txt { display: grid; gap: 1.5rem; justify-items: start; }
   .tp__lead { font-size: clamp(1.4rem, 2.4vw, 2.2rem); font-weight: 300; line-height: 1.25; letter-spacing: var(--tr-h2); }
   .tp__facts { width: 100%; --rc: 8rem minmax(0, 1fr); }

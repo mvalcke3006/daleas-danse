@@ -99,10 +99,10 @@ const story = [
     padding: clamp(1.25rem, 2.5vw, 2rem) 0;
     border-bottom: 1px solid var(--line);
   }
-  .gen__y { align-self: end; padding-bottom: 0.6rem; font-size: 12px; letter-spacing: var(--tr-caps); text-transform: uppercase; color: var(--fg-muted); }
+  .gen__y { align-self: end; padding-bottom: 0.6rem; font-size: max(0.75rem, var(--fs-min)); letter-spacing: var(--tr-caps); text-transform: uppercase; color: var(--fg-muted); }
   .gen__name {
     font-size: clamp(3rem, 8vw, 8.5rem);
-    font-weight: 200;
+    font-weight: 300;
     line-height: 0.82;
     letter-spacing: var(--tr-display);
     text-transform: uppercase;
@@ -159,7 +159,8 @@ const story = [
     .gen__row { grid-template-columns: 1fr; }
     .years__stats { grid-template-columns: 1fr 1fr; row-gap: 1.5rem; }
     .years__stats li + li:nth-child(3) { padding-left: 0; border-left: 0; }
-    .course { grid-template-columns: 2.2rem 1fr 1.5rem; row-gap: 0.35rem; }
+    .course { grid-template-columns: 2.2rem minmax(0, 1fr) 1.5rem; row-gap: 0.35rem; }
+    .course__name { overflow-wrap: anywhere; }
     .course__aud { grid-column: 2; grid-row: 2; }
     .course__arrow { grid-column: 3; grid-row: 1 / 3; }
   }

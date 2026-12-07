@@ -105,17 +105,17 @@ const ete = summerCamp.dates.match(/(\d+)\D+(\d+)\s+([a-zéû]+)/i);
   .poster :global(.poster__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 30%; }
   .poster--photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 7, 7, 0.25), rgba(7, 7, 7, 0.05) 40%, rgba(7, 7, 7, 0.75)); }
   .poster__in { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; padding: clamp(1.25rem, 2.5vw, 2.25rem); }
-  .poster__k { font-size: 12px; line-height: 1.5; letter-spacing: var(--tr-caps); text-transform: uppercase; }
-  .poster__date { margin-top: auto; font-size: clamp(4rem, 10vw, 10.5rem); font-weight: 200; line-height: 0.82; letter-spacing: var(--tr-display); font-variant-numeric: tabular-nums; }
-  .poster__month { margin-top: 0.5rem; font-size: clamp(1.4rem, 2.6vw, 2.4rem); font-weight: 200; line-height: 1; letter-spacing: var(--tr-h2); text-transform: uppercase; }
+  .poster__k { font-size: max(0.75rem, var(--fs-min)); line-height: 1.5; letter-spacing: var(--tr-caps); text-transform: uppercase; }
+  .poster__date { margin-top: auto; font-size: clamp(4rem, 10vw, 10.5rem); font-weight: 300; line-height: 0.82; letter-spacing: var(--tr-display); font-variant-numeric: tabular-nums; }
+  .poster__month { margin-top: 0.5rem; font-size: clamp(1.4rem, 2.6vw, 2.4rem); font-weight: 300; line-height: 1; letter-spacing: var(--tr-h2); text-transform: uppercase; }
   .poster__name { margin-top: clamp(1.25rem, 3vw, 2.5rem); font-size: clamp(1.3rem, 2.2vw, 2rem); font-weight: 300; line-height: 1.1; text-transform: uppercase; letter-spacing: var(--tr-h3); }
-  .poster__foot { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid currentColor; font-size: 12px; letter-spacing: var(--tr-caps); text-transform: uppercase; opacity: 0.8; }
+  .poster__foot { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid currentColor; font-size: max(0.75rem, var(--fs-min)); letter-spacing: var(--tr-caps); text-transform: uppercase; opacity: 0.8; }
   .poster__soon { margin-top: auto; font-size: clamp(2.6rem, 6vw, 6rem); font-weight: 300; line-height: 0.95; letter-spacing: var(--tr-h1); text-transform: uppercase; }
-  .poster__soon-txt { margin-top: 1rem; max-width: 26ch; font-size: 16px; line-height: 1.5; opacity: 0.85; }
+  .poster__soon-txt { margin-top: 1rem; max-width: 26ch; font-size: 1rem; line-height: 1.5; opacity: 0.85; }
   .poster__cta { align-self: flex-start; margin-top: clamp(1.25rem, 3vw, 2rem); }
   .poster__team { margin-top: clamp(1.25rem, 3vw, 2rem); border-top: 1px solid rgba(255, 255, 255, 0.5); }
-  .poster__team li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.25); font-size: 13px; }
-  .poster__team li span:first-child { font-size: 11px; letter-spacing: var(--tr-caps); text-transform: uppercase; opacity: 0.75; }
+  .poster__team li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.25); font-size: max(0.8125rem, var(--fs-min)); }
+  .poster__team li span:first-child { font-size: max(0.6875rem, var(--fs-min)); letter-spacing: var(--tr-caps); text-transform: uppercase; opacity: 0.75; }
   .poster__stamp {
     position: absolute;
     right: clamp(1.25rem, 2.5vw, 2.25rem);
@@ -123,7 +123,7 @@ const ete = summerCamp.dates.match(/(\d+)\D+(\d+)\s+([a-zéû]+)/i);
     padding: 6px 10px;
     border: 1px solid currentColor;
     border-radius: 999px;
-    font-size: 11px;
+    font-size: max(0.6875rem, var(--fs-min));
     letter-spacing: var(--tr-caps);
     text-transform: uppercase;
     rotate: 6deg;
@@ -138,7 +138,7 @@ const ete = summerCamp.dates.match(/(\d+)\D+(\d+)\s+([a-zéû]+)/i);
   .st-call__a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); transition: color 0.3s var(--ease-out); }
   .st-call__a + .st-call__a { padding-left: clamp(1rem, 3vw, 3rem); border-left: 1px solid var(--line); }
   .st-call__a:not(:last-child) { padding-right: clamp(1rem, 3vw, 3rem); }
-  .st-call__n { font-size: clamp(1.4rem, 2.6vw, 2.4rem); font-weight: 200; letter-spacing: var(--tr-h2); font-variant-numeric: tabular-nums; }
+  .st-call__n { font-size: clamp(1.4rem, 2.6vw, 2.4rem); font-weight: 300; letter-spacing: var(--tr-h2); font-variant-numeric: tabular-nums; }
   .st-call__a:hover { color: var(--plum); }
 
   @media (max-width: 600px) {
