@@ -4,14 +4,15 @@ import Base from '../layouts/Base.astro';
 import TitleHero from '../components/TitleHero.astro';
 import jazz from '../assets/img/coursdansemodernjazz_daleasdanseannecy.jpg';
 import team from '../assets/img/daleasdanse-contactdianeetdelphine.jpg';
-import { weekends, summerCamp, site, tel } from '../data/site';
+import { upcomingWeekends, summerCamp, site, tel } from '../data/site';
 import duo from '../assets/img/daleasdansestage-web-copyrightdaleasdanse.jpg';
 
 const split = (d: string) => {
   const m = d.match(/^(.+?)\s+([a-zéèêûô]+)\s+(\d{4})$/i);
   return m ? { days: m[1], month: m[2], year: m[3] } : { days: d, month: '', year: '' };
 };
-const we = weekends.map((w) => ({ ...w, ...split(w.date) }));
+const we = upcomingWeekends.map((w) => ({ ...w, ...split(w.date) }));
+const instagram = site.socials.find((s) => s.label === 'Instagram');
 const ete = summerCamp.dates.match(/(\d+)\D+(\d+)\s+([a-zéû]+)/i);
 ---
 <Base
@@ -38,6 +39,17 @@ const ete = summerCamp.dates.match(/(\d+)\D+(\d+)\s+([a-zéû]+)/i);
           </div>
         </article>
       ))}
+
+      {we.length === 0 && (
+        <article class="poster poster--ink on-black" data-tilt>
+          <div class="poster__in">
+            <p class="poster__k">Week-ends<br />chorégraphes invités</p>
+            <p class="poster__soon">Prochaines dates bientôt</p>
+            <p class="poster__soon-txt">Les prochains week-ends sont annoncés en premier sur Instagram.</p>
+            {instagram && <a href={instagram.href} class="btn poster__cta" target="_blank" rel="noopener">Suivre sur Instagram</a>}
+          </div>
+        </article>
+      )}
 
       <article class="poster poster--photo" data-tilt>
         <Image src={duo} alt="Deux danseuses en mouvement lors du stage d’été" widths={[600, 1000]} sizes="(max-width: 900px) 100vw, 45vw" class="poster__img" />
@@ -98,6 +110,9 @@ const ete = summerCamp.dates.match(/(\d+)\D+(\d+)\s+([a-zéû]+)/i);
   .poster__month { margin-top: 0.5rem; font-size: clamp(1.4rem, 2.6vw, 2.4rem); font-weight: 200; line-height: 1; letter-spacing: var(--tr-h2); text-transform: uppercase; }
   .poster__name { margin-top: clamp(1.25rem, 3vw, 2.5rem); font-size: clamp(1.3rem, 2.2vw, 2rem); font-weight: 300; line-height: 1.1; text-transform: uppercase; letter-spacing: var(--tr-h3); }
   .poster__foot { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid currentColor; font-size: 12px; letter-spacing: var(--tr-caps); text-transform: uppercase; opacity: 0.8; }
+  .poster__soon { margin-top: auto; font-size: clamp(2.6rem, 6vw, 6rem); font-weight: 300; line-height: 0.95; letter-spacing: var(--tr-h1); text-transform: uppercase; }
+  .poster__soon-txt { margin-top: 1rem; max-width: 26ch; font-size: 16px; line-height: 1.5; opacity: 0.85; }
+  .poster__cta { align-self: flex-start; margin-top: clamp(1.25rem, 3vw, 2rem); }
   .poster__team { margin-top: clamp(1.25rem, 3vw, 2rem); border-top: 1px solid rgba(255, 255, 255, 0.5); }
   .poster__team li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.25); font-size: 13px; }
   .poster__team li span:first-child { font-size: 11px; letter-spacing: var(--tr-caps); text-transform: uppercase; opacity: 0.75; }

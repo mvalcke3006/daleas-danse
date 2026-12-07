@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import HeroFloat from '../../components/HeroFloat.astro';
 import IndexList from '../../components/IndexList.astro';
-import { announcement, schedule, weekends, singleClass, ages } from '../../data/site';
+import { announcement, schedule, upcomingWeekends, summerCamp, singleClass, ages } from '../../data/site';
 
 import yoga from '../../assets/img/coursyogaannecy-marysedaleas.jpg';
 import atelier from '../../assets/img/espace-atelier-pinceaux.jpg';
@@ -15,7 +15,9 @@ import sp2 from '../../assets/img/spectacle-2.jpg';
 import sp5 from '../../assets/img/spectacle-5.jpg';
 import alain from '../../assets/img/stage-alain-gruttadauria.jpg';
 
-const next = weekends[0];
+const next = upcomingWeekends[0];
+// Rien d'annoncé : on n'affiche pas de date passée.
+const stageMeta = next ? `Prochain : ${next.date}` : !summerCamp.past ? `Stage d’été : ${summerCamp.dates}` : 'Prochaines dates bientôt';
 const total = schedule.reduce((n, d) => n + d.slots.length, 0);
 const finder = ages.map((a) => {
   const ds = schedule.filter((d) => a.discs.includes(d.id));
@@ -108,7 +110,7 @@ const finder = ages.map((a) => {
           { label: 'L’école', meta: 'Depuis 1965', href: '/ecole/', img: eveil, pos: '45% 40%' },
           { label: 'Horaires', meta: `${total} cours par semaine`, href: '/horaires/', img: studioClass, pos: '75% 50%' },
           { label: 'Tarifs', meta: `Dès ${singleClass} € le cours`, href: '/daleas-danse-annecy-tarifs/', img: sp2 },
-          { label: 'Stages', meta: next ? `Prochain : ${next.date}` : 'Chorégraphes invités', href: '/stages/', img: alain, pos: '50% 30%' },
+          { label: 'Stages', meta: stageMeta, href: '/stages/', img: alain, pos: '50% 30%' },
           { label: 'Yoga', meta: 'Viniyoga avec Maryse', href: '/yoga-annecy/', img: yoga },
           { label: 'Location', meta: 'Daléas Location', href: '/espace-daleas-location-de-salles-annecy/', img: atelier, pos: '30% 60%' },
           { label: 'Galerie', meta: 'La sphère en 3D', href: '/galerie/', img: sp5 },

@@ -190,20 +190,29 @@ export const pricingRules = {
   discount: '−10 % sur la 2e personne d’une même famille (hors tarif enfants).',
 };
 
+// Stages : `end` = dernier jour (AAAA-MM-JJ). Il est comparé à la date du build (heure de Paris) :
+// un week-end passé disparaît du site, un stage d'été passé est marqué « Édition terminée ».
+// ⚠️ Le site étant statique, il faut le republier pour que ce tri se mette à jour.
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
+export const isPast = (end: string) => end < today;
+
 export const weekends = [
   {
     date: '28 & 29 novembre 2026',
+    end: '2026-11-29',
     teacher: 'Laure Demollière',
     style: 'Modern Jazz',
     note: 'Bulletin d’inscription à venir',
   },
 ];
+export const upcomingWeekends = weekends.filter((w) => !isPast(w.end));
 
 export const summerCamp = {
   edition: '32e édition',
   year: 2026,
   dates: 'Du vendredi 21 au lundi 24 août 2026',
-  past: true,
+  end: '2026-08-24',
+  get past() { return isPast(this.end); },
   registrationPdf: '/32stagedanseannecy-inscriptionsweb5.pdf',
   team: [
     { style: 'Modern Jazz', names: ['Alain Gruttadauria'] },
