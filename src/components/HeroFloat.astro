@@ -5,21 +5,21 @@ import kids from '../assets/img/coursinitiationjazz_daleasdanse.jpg';
 import jazz from '../assets/img/coursdansemodernjazz_daleasdanseannecy.jpg';
 import duo from '../assets/img/daleasdansestage-web-copyrightdaleasdanse.jpg';
 import yoga from '../assets/img/coursyogaannecy-marysedaleas.jpg';
-import studio from '../assets/img/espacedaleas-salle1.jpg';
 import gala from '../assets/img/daleasdanse-slide4.jpg';
 import team from '../assets/img/daleasdanse-contactdianeetdelphine.jpg';
 
 const base = import.meta.env.BASE_URL;
 const logo = await getImage({ src: figure, width: 861, format: 'webp', quality: 90 });
 
+// Disposition symétrique autour du logo : 2 photos en haut, 4 en bas, mêmes tailles et mêmes écarts.
+// mx / my : position sur téléphone (4 photos aux quatre coins ; sans mx, la photo est masquée).
 const photos = [
-  { src: duo, x: 14, y: 29, w: 11, r: -6, d: 0.25, ratio: '4/5', pos: '45% 30%', href: 'stages/' },
-  { src: gala, x: 79, y: 27, w: 15, r: 4, d: 1, ratio: '4/3', pos: '50% 40%', href: 'galerie/' },
-  { src: kids, x: 87, y: 63, w: 10, r: 7, d: 0.3, ratio: '3/4', pos: '50% 40%', href: 'horaires/' },
-  { src: team, x: 11, y: 70, w: 16, r: -3, d: 0.95, ratio: '4/3', pos: '40% 50%', href: 'ecole/' },
-  { src: jazz, x: 30, y: 90, w: 9, r: 5, d: 0.55, ratio: '3/4', pos: '50% 50%', href: 'horaires/' },
-  { src: yoga, x: 70, y: 88, w: 10, r: -5, d: 0.5, ratio: '3/4', pos: '50% 35%', href: 'yoga-annecy/' },
-  { src: studio, x: 65, y: 20, w: 8, r: 3, d: 0.2, ratio: '4/3', pos: '30% 50%', href: 'espace-daleas-location-de-salles-annecy/' },
+  { src: gala, x: 21, y: 24, w: 15, r: -3, d: 0.5, ratio: '4/3', pos: '50% 40%', href: 'galerie/', mx: 17, my: 27 },
+  { src: team, x: 79, y: 24, w: 15, r: 3, d: 0.5, ratio: '4/3', pos: '40% 50%', href: 'ecole/', mx: 83, my: 27 },
+  { src: duo, x: 13, y: 77, w: 11, r: -3, d: 0.5, ratio: '4/5', pos: '45% 30%', href: 'stages/', mx: 14, my: 71 },
+  { src: jazz, x: 30, y: 77, w: 11, r: 3, d: 0.5, ratio: '4/5', pos: '50% 50%', href: 'horaires/' },
+  { src: yoga, x: 70, y: 77, w: 11, r: -3, d: 0.5, ratio: '4/5', pos: '50% 35%', href: 'yoga-annecy/' },
+  { src: kids, x: 87, y: 77, w: 11, r: 3, d: 0.5, ratio: '4/5', pos: '50% 40%', href: 'horaires/', mx: 86, my: 71 },
 ];
 const shots = await Promise.all(photos.map((p) => getImage({ src: p.src, width: 520, format: 'webp' })));
 ---
@@ -28,8 +28,8 @@ const shots = await Promise.all(photos.map((p) => getImage({ src: p.src, width: 
     {photos.map((p, i) => (
       <a
         href={`${base}${p.href}`}
-        class:list={['hf__p', p.d > 0.7 ? 'is-front' : 'is-back']}
-        style={`--x:${p.x}%; --y:${p.y}%; --w:${p.w}vw; --r:${p.r}deg; --d:${p.d}; --i:${i}; aspect-ratio:${p.ratio}`}
+        class:list={['hf__p', !('mx' in p) && 'hf__p--desk']}
+        style={`--x:${p.x}%; --y:${p.y}%; --w:${p.w}vw; --r:${p.r}deg; --d:${p.d}; --i:${i}; aspect-ratio:${p.ratio}${'mx' in p ? `; --mx:${p.mx}%; --my:${p.my}%` : ''}`}
         tabindex="-1"
         aria-hidden="true"
         data-depth={p.d}
@@ -72,7 +72,6 @@ const shots = await Promise.all(photos.map((p) => getImage({ src: p.src, width: 
     transition: opacity 1.2s var(--ease-out), scale 1.6s var(--ease-expo), filter 1.2s var(--ease-out);
     transition-delay: calc(var(--i) * 90ms + 300ms);
   }
-  .hf__p.is-front { z-index: 3; }
   .hf.is-in .hf__p { opacity: 1; scale: 1; filter: none; }
   .hf.is-ready .hf__p { transition-delay: 0s; transition-duration: 0.5s, 0.7s, 0.45s; }
   .hf.is-in .hf__p:hover { opacity: 1; z-index: 5; }
@@ -87,7 +86,7 @@ const shots = await Promise.all(photos.map((p) => getImage({ src: p.src, width: 
     will-change: transform;
     transition: scale 0.6s var(--ease-expo), rotate 0.6s var(--ease-expo), box-shadow 0.6s var(--ease-out), filter 0.45s var(--ease-out);
   }
-  .hf__p:hover .hf__pin { scale: 1.14; rotate: 0deg; box-shadow: 0 40px 70px -30px rgba(20, 22, 23, 0.55); }
+  .hf__p:hover .hf__pin { scale: 1.05; rotate: 0deg; box-shadow: 0 40px 70px -30px rgba(20, 22, 23, 0.55); }
   .hf__pin img { width: 100%; height: 100%; object-fit: cover; }
 
   .hf__center {
@@ -134,8 +133,8 @@ const shots = await Promise.all(photos.map((p) => getImage({ src: p.src, width: 
     .hf__center { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; justify-items: center; align-content: center; padding-block: clamp(4.75rem, 11vh, 6rem) 1.5rem; gap: 0.25rem; }
     .hf__word--l, .hf__word--r { justify-self: center; font-size: 15vw; }
     .hf__logo { height: min(50vh, 120vw, 520px); }
-    .hf__p { width: clamp(70px, calc(var(--w) * 2), 150px); }
-    .hf__p:nth-child(5), .hf__p:nth-child(7) { display: none; }
+    .hf__p { left: var(--mx); top: var(--my); width: clamp(70px, calc(var(--w) * 1.7), 130px); }
+    .hf__p--desk { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     .hf__word, .hf__logo img { animation: none; }
@@ -211,13 +210,13 @@ const shots = await Promise.all(photos.map((p) => getImage({ src: p.src, width: 
 
         const fl = reduce ? 0 : 1;
         logoImg.style.transform =
-          `translate3d(${(cmx * 12 * fl).toFixed(1)}px, ${(cmy * 18 * fl + Math.sin(t * 0.9) * 7 * fl - scroll * 0.12).toFixed(1)}px, 0) ` +
-          (fine ? `rotateX(${(-cmy * 18 * fl).toFixed(2)}deg) rotateY(${(cmx * 28 * fl).toFixed(2)}deg) ` : '') +
-          `rotateZ(${(Math.sin(t * 0.6) * 1.8 * fl + cmx * 5 * fl).toFixed(2)}deg)`;
+          `translate3d(${(cmx * 4 * fl).toFixed(1)}px, ${(cmy * 5 * fl + Math.sin(t * 0.7) * 3 * fl - scroll * 0.12).toFixed(1)}px, 0) ` +
+          (fine ? `rotateX(${(-cmy * 4 * fl).toFixed(2)}deg) rotateY(${(cmx * 7 * fl).toFixed(2)}deg) ` : '') +
+          `rotateZ(${(Math.sin(t * 0.5) * 0.5 * fl + cmx * 1 * fl).toFixed(2)}deg)`;
 
         words.forEach((w, i) => {
-          const x = -cmx * 14 * fl;
-          const y = -cmy * 14 * fl;
+          const x = -cmx * 4 * fl;
+          const y = -cmy * 4 * fl;
           w.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
           const ls = -0.05 + (base[i] || 0);
           w.style.letterSpacing = `${ls.toFixed(4)}em`;
@@ -226,17 +225,17 @@ const shots = await Promise.all(photos.map((p) => getImage({ src: p.src, width: 
 
         items.forEach((it) => {
           const { pin, d, ph } = it;
-          const fx = Math.sin(t * 0.5 + ph) * 10 * fl;
-          const fy = Math.cos(t * 0.6 + ph) * 12 * fl;
-          const ox = -cmx * d * 120;
-          const oy = -cmy * d * 80 - scroll * d * 0.35;
+          const fx = Math.sin(t * 0.35 + ph) * 3 * fl;
+          const fy = Math.cos(t * 0.4 + ph) * 4 * fl;
+          const ox = -cmx * d * 24 * fl;
+          const oy = -cmy * d * 16 * fl - scroll * d * 0.2;
           const dx = px - it.cx, dy = py - (it.cy - scroll);
           const dist = Math.hypot(dx, dy);
-          const pull = fl && dist < 260 ? (1 - dist / 260) * 0.16 : 0;
+          const pull = fl && dist < 260 ? (1 - dist / 260) * 0.05 : 0;
           it.ax += (dx * pull - it.ax) * 0.12;
           it.ay += (dy * pull - it.ay) * 0.12;
-          const rx = (-cmy * 22 * d * fl).toFixed(2);
-          const ry = (cmx * 28 * d * fl).toFixed(2);
+          const rx = (-cmy * 5 * d * fl).toFixed(2);
+          const ry = (cmx * 6 * d * fl).toFixed(2);
           pin.style.transform = `perspective(700px) translate3d(${(fx + ox + it.ax).toFixed(1)}px, ${(fy + oy + it.ay).toFixed(1)}px, 0) rotateX(${rx}deg) rotateY(${ry}deg)`;
         });
       }
