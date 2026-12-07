@@ -35,9 +35,9 @@ export const season = '2026 – 2027';
 export const announcement = {
   show: true,
   eyebrow: `Saison ${season}`,
-  title: 'Les cours ont repris',
-  text:
-    "Reprise des cours adultes le jeudi 3 septembre et des enfants / ados le vendredi 4 septembre 2026. Pour rejoindre un cours en cours d'année, contactez directement Diane ou Delphine.",
+  // Annonce du moment : à faire valider / remplacer par Maryse (gala, inscriptions, vacances…).
+  title: 'Inscriptions possibles en cours d’année',
+  text: "Pour rejoindre un cours en cours d'année, contactez directement Diane ou Delphine.",
 };
 
 // Yoga de Maryse : téléphone, créneaux et tarif sont À DEMANDER À MARYSE (voir A-DEMANDER-A-MARYSE.md).

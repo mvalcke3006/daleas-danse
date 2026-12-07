@@ -40,7 +40,7 @@ export const brands: Record<BrandKey, Brand> = {
       { label: 'Tarifs', href: '/daleas-danse-annecy-tarifs/', img: 'sp2', quick: true },
       { label: 'Stages', href: '/stages/', img: 'alain', quick: true },
       { label: 'Yoga', href: '/yoga-annecy/', img: 'yoga' },
-      { label: 'Galerie', href: '/galerie/', img: 'sp5' },
+      { label: 'Galerie', href: '/galerie/', img: 'sp5', quick: true },
       { label: 'Contact', href: '/contact-tel/', img: 'team', quick: true },
     ],
     contacts: site.teachers.map((t) => ({ label: t.name, value: t.phone, href: tel(t.phone) })),

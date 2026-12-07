@@ -1,5 +1,6 @@
 ---
 import { site, tel, membership } from '../data/site';
+const here = Astro.url.pathname;
 const steps = [
   { t: 'Choisir un cours', p: 'Repérez le cours qui correspond à l’âge et au niveau dans le planning.', href: '/horaires/', cta: 'Voir le planning' },
   { t: 'Appeler l’école', p: `Diane (${site.teachers[0].phone}) ou Delphine (${site.teachers[1].phone}) confirment la place et répondent à vos questions.`, href: tel(site.teachers[0].phone), cta: 'Appeler Diane', alt: { href: `mailto:${site.email}`, cta: 'Écrire un e-mail' } },
@@ -18,7 +19,7 @@ const steps = [
         <p class="ins__t">{s.t}</p>
         <p class="prose muted">{s.p}</p>
         <span class="ins__links">
-          <a href={s.href} class="tlink">{s.cta}</a>
+          {s.href !== here && <a href={s.href} class="tlink">{s.cta}</a>}
           {'alt' in s && s.alt && <a href={s.alt.href} class="tlink">{s.alt.cta}</a>}
         </span>
       </li>

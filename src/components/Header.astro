@@ -267,7 +267,8 @@ const isCurrent = (href: string) => (href === brand.home ? path === href : path.
   a.menu__info { min-height: 44px; }
   .menu__info a:hover, a.menu__info:hover span:last-child { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
-  @media (max-width: 1080px) {
+  /* 6 liens rapides côté Danse (avec Galerie) : sous 1 200 px ils touchaient le nom du site, on passe au menu. */
+  @media (max-width: 1200px) {
     .nav { grid-template-columns: minmax(0, 1fr) auto; }
     .nav__links { display: none; }
   }

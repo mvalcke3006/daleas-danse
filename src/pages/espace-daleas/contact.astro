@@ -5,6 +5,7 @@ import { teachers, teacherUrl } from '../../data/brands';
 import { site, tel } from '../../data/site';
 
 const reachable = teachers.filter((t) => t.phone);
+const mailOnly = teachers.filter((t) => !t.phone && t.email);
 ---
 <Base
   title="Contact"
@@ -26,6 +27,12 @@ const reachable = teachers.filter((t) => t.phone);
           <span class="xl pcard__tel">{t.phone}</span>
         </a>
       ))}
+      {mailOnly.map((t) => (
+        <a href={`mailto:${t.email}`} class="pcard">
+          <span class="label">{t.name} — {t.discipline} · par e-mail</span>
+          <span class="pcard__mail">{t.email}</span>
+        </a>
+      ))}
     </div>
 
     <div class="ct__side">
@@ -44,5 +51,6 @@ const reachable = teachers.filter((t) => t.phone);
   .ct { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: start; }
   .ct__side { display: grid; gap: 1.25rem; justify-items: start; }
   .ct__side address { font-style: normal; }
+  .pcard__mail { font-size: clamp(1.3rem, 2.6vw, 2.2rem); font-weight: 300; line-height: 1.1; overflow-wrap: anywhere; }
   @media (max-width: 900px) { .ct { grid-template-columns: 1fr; } }
 </style>

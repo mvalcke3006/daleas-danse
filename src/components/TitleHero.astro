@@ -13,8 +13,7 @@ const { title, accent, left, right } = Astro.props;
     <p class="label muted">{right}</p>
   </div>
   <h1 class="th__title">
-    <span class="th__word">{title}</span>
-    {accent && <em class="th__accent">{accent}</em>}
+    <span class="th__word">{title}</span>{accent && <>{' '}<span class="sr-only">— </span><em class="th__accent">{accent}</em></>}
   </h1>
 </header>
 
