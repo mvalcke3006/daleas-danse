@@ -12,14 +12,16 @@ import team from '../assets/img/daleasdanse-contactdianeetdelphine.jpg';
 const base = import.meta.env.BASE_URL;
 const logo = await getImage({ src: figure, width: 861, format: 'webp', quality: 90 });
 
-const photos = [
-  { src: duo, x: 15, y: 20, w: 11, r: -6, d: 0.25, ratio: '4/5', pos: '45% 30%', href: 'stages/' },
+// soft : photo légèrement floutée parce qu'elle passe derrière un texte (« d » = ordinateur, « m » = téléphone).
+// Deux au maximum par écran, les autres restent nettes.
+const photos: { src: ImageMetadata; x: number; y: number; w: number; r: number; d: number; ratio: string; pos: string; href: string; soft?: string }[] = [
+  { src: duo, x: 15, y: 20, w: 11, r: -6, d: 0.25, ratio: '4/5', pos: '45% 30%', href: 'stages/', soft: 'm' },
   { src: gala, x: 79, y: 27, w: 15, r: 4, d: 1, ratio: '4/3', pos: '50% 40%', href: 'galerie/' },
-  { src: kids, x: 87, y: 63, w: 10, r: 7, d: 0.3, ratio: '3/4', pos: '50% 40%', href: 'horaires/' },
+  { src: kids, x: 87, y: 63, w: 10, r: 7, d: 0.3, ratio: '3/4', pos: '50% 40%', href: 'horaires/', soft: 'd' },
   { src: team, x: 11, y: 70, w: 16, r: -3, d: 0.95, ratio: '4/3', pos: '40% 50%', href: 'ecole/' },
   { src: jazz, x: 30, y: 90, w: 9, r: 5, d: 0.55, ratio: '3/4', pos: '50% 50%', href: 'horaires/' },
-  { src: yoga, x: 70, y: 88, w: 10, r: -5, d: 0.5, ratio: '3/4', pos: '50% 35%', href: 'yoga-annecy/' },
-  { src: studio, x: 64, y: 8, w: 8, r: 3, d: 0.2, ratio: '4/3', pos: '30% 50%', href: 'espace-daleas-location-de-salles-annecy/' },
+  { src: yoga, x: 70, y: 88, w: 10, r: -5, d: 0.5, ratio: '3/4', pos: '50% 35%', href: 'yoga-annecy/', soft: 'm' },
+  { src: studio, x: 64, y: 8, w: 8, r: 3, d: 0.2, ratio: '4/3', pos: '30% 50%', href: 'espace-daleas-location-de-salles-annecy/', soft: 'd' },
 ];
 const shots = await Promise.all(photos.map((p) => getImage({ src: p.src, width: 520, format: 'webp' })));
 ---
@@ -28,7 +30,7 @@ const shots = await Promise.all(photos.map((p) => getImage({ src: p.src, width: 
     {photos.map((p, i) => (
       <a
         href={`${base}${p.href}`}
-        class:list={['hf__p', p.d > 0.7 ? 'is-front' : 'is-back']}
+        class:list={['hf__p', p.d > 0.7 ? 'is-front' : 'is-back', p.soft?.includes('d') && 'is-soft-d', p.soft?.includes('m') && 'is-soft-m']}
         style={`--x:${p.x}%; --y:${p.y}%; --w:${p.w}vw; --r:${p.r}deg; --d:${p.d}; --i:${i}; aspect-ratio:${p.ratio}`}
         tabindex="-1"
         aria-hidden="true"
@@ -74,8 +76,11 @@ const shots = await Promise.all(photos.map((p) => getImage({ src: p.src, width: 
   }
   .hf__p.is-front { z-index: 3; }
   .hf.is-in .hf__p { opacity: 1; scale: 1; filter: none; }
-  .hf.is-in .hf__p.is-back { opacity: 0.8; }
-  .hf.is-in .hf__p.is-back .hf__pin { filter: blur(2.5px) saturate(0.85); }
+  /* Flou léger, seulement sur les deux photos qui passent derrière un texte. */
+  @media (min-width: 761px) and (min-aspect-ratio: 4/5) {
+    .hf.is-in .hf__p.is-soft-d { opacity: 0.9; }
+    .hf.is-in .hf__p.is-soft-d .hf__pin { filter: blur(1.2px); }
+  }
   .hf.is-ready .hf__p { transition-delay: 0s; transition-duration: 0.5s, 0.7s, 0.45s; }
   .hf.is-in .hf__p:hover { opacity: 1; z-index: 5; }
   .hf.is-in .hf__p:hover .hf__pin { filter: none; }
@@ -139,6 +144,8 @@ const shots = await Promise.all(photos.map((p) => getImage({ src: p.src, width: 
     .hf__logo { height: min(50vh, 120vw, 520px); }
     .hf__p { width: clamp(70px, calc(var(--w) * 2), 150px); }
     .hf__p:nth-child(5), .hf__p:nth-child(7) { display: none; }
+    .hf.is-in .hf__p.is-soft-m { opacity: 0.9; }
+    .hf.is-in .hf__p.is-soft-m .hf__pin { filter: blur(0.7px); }
   }
   @media (prefers-reduced-motion: reduce) {
     .hf__word, .hf__logo img { animation: none; }
