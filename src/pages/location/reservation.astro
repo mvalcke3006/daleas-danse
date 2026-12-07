@@ -34,7 +34,7 @@ const weekdays = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', '
   <TitleHero title="Réserver" accent="un studio" left="Daléas Location" right={`Tél. & SMS ${site.rentalPhone}`} />
 
   <section class="wrap sec sec--tight rv">
-    <form class="msg" data-msg data-to={site.rentalPhone} data-mail={site.email} onsubmit="return false">
+    <form class="msg" data-msg data-to={site.rentalPhone} data-mail={site.email}>
       <p class="label muted">Composer sa demande</p>
       <p class="msg__text">
         Bonjour, je m’appelle{' '}
@@ -195,6 +195,7 @@ const weekdays = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', '
       mailLink.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent('Location de studio')}&body=${encodeURIComponent(msg)}`;
     };
     form.querySelectorAll('input').forEach((i) => i.addEventListener('input', build));
+    form.addEventListener('submit', (e) => e.preventDefault()); // Entrée dans un champ : pas d'envoi de formulaire
     selects.forEach((s) => s.addEventListener('change', build));
     build();
   }

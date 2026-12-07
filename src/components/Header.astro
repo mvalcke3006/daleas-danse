@@ -299,7 +299,10 @@ const isCurrent = (href: string) => (href === brand.home ? path === href : path.
     const fmt = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' });
     const draw = () => {
       const [h, m] = fmt.format(new Date()).split(':');
-      clock.innerHTML = `${h}<i>:</i>${m}`;
+      // Construction en DOM (pas d'innerHTML) : compatible avec la CSP.
+      const sep = document.createElement('i');
+      sep.textContent = ':';
+      clock.replaceChildren(h, sep, m);
     };
     draw();
     setInterval(draw, 15000);

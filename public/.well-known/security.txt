@@ -1,0 +1,6 @@
+# Signaler un problème de sécurité sur ce site.
+# « Expires » est à renouveler chaque année (revue annuelle, voir SECURITE.md).
+Contact: mailto:contact@daleas-danse.fr
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: https://www.daleas-danse.fr/.well-known/security.txt

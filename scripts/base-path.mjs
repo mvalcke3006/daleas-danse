@@ -7,8 +7,12 @@ if (base === '/') process.exit(0);
 
 const prefix = (url) => (url.startsWith('/') && !url.startsWith('//') && !url.startsWith(base + '/') ? base + url : url);
 
+// Ce script modifie le contenu des pages après le build : les empreintes de la CSP écrite par Astro
+// ne correspondraient plus et le navigateur bloquerait styles et scripts. On retire donc la balise CSP
+// pour la publication en sous-dossier GitHub Pages (aperçu). Sur Netlify, ce script ne tourne pas : la CSP reste.
 const rewriteHtml = (html) =>
   html
+    .replace(/<meta http-equiv="content-security-policy"[^>]*>/i, '')
     .replace(/\b(href|src|action|poster|content|data-img|data-src)="(\/[^"]*)"/g, (m, attr, url) =>
       attr === 'content' && !url.startsWith('/') ? m : `${attr}="${prefix(url)}"`)
     .replace(/\bsrcset="([^"]*)"/g, (m, set) =>

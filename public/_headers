@@ -1,0 +1,14 @@
+# En-têtes de sécurité (Netlify / Cloudflare Pages). GitHub Pages ne sait pas les envoyer.
+# La CSP des scripts et des styles est écrite par Astro dans chaque page (balise <meta>, voir astro.config.mjs) ;
+# ici, seulement ce qui ne fonctionne pas en <meta> (frame-ancestors) et le reste des en-têtes.
+#
+# HSTS : volontairement SANS « preload » ni « includeSubDomains » pour commencer.
+# Les ajouter seulement quand on est sûr que TOUS les sous-domaines sont en HTTPS (voir SECURITE.md §5).
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
