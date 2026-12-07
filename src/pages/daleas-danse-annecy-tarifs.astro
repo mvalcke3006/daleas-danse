@@ -4,7 +4,7 @@ import Inscription from '../components/Inscription.astro';
 import TitleHero from '../components/TitleHero.astro';
 import kids from '../assets/img/coursinitiationjazz_daleasdanse.jpg';
 import {
-  season, membership, kidsPricing, mainPricing, unlimited, singleClass, card10, pricingRules,
+  season, membership, kidsPricing, mainPricing, unlimited, singleClass, card10, pricingRules, ages,
 } from '../data/site';
 
 const data = {
@@ -17,6 +17,9 @@ const extras = [
   { k: 'Forfait illimité', v: unlimited, note: 'Tous les cours, toute l’année' },
 ];
 const first = mainPricing.rows[0];
+// Les horaires rangent les cours par âge (ex. « Enfants 6 – 9 ans »), les tarifs changent à 8 ans :
+// on l'explique sous le calculateur, et ?age= (venu des horaires) présélectionne le bon tarif.
+const kidsGroup = ages.find((a) => a.id === 'enfants');
 ---
 <Base
   title="Tarifs"
@@ -29,19 +32,16 @@ const first = mainPricing.rows[0];
 
     <p class="calc__phrase">
       <span class="calc__line">
-        <span>Je danse</span>
-        <span class="calc__opts" role="radiogroup" aria-label="Âge">
-          <button role="radio" aria-checked="false" data-k="who" data-v="kids">enfant</button>
-          <span class="calc__or">/</span>
-          <button role="radio" aria-checked="true" data-k="who" data-v="main">dès 8 ans</button>
+        <span>Tarif</span>
+        <span class="calc__opts" role="radiogroup" aria-label="Âge du danseur">
+          <button role="radio" aria-checked="false" data-k="who" data-v="kids">Enfant ({kidsPricing.audience})</button>
+          <button role="radio" aria-checked="true" data-k="who" data-v="main">8 ans, ados & adultes</button>
         </span>
       </span>
       <span class="calc__line">
         <span class="calc__opts" role="radiogroup" aria-label="Cours par semaine">
           <button role="radio" aria-checked="true" data-k="n" data-v="0">1</button>
-          <span class="calc__or">/</span>
           <button role="radio" aria-checked="false" data-k="n" data-v="1">2</button>
-          <span class="calc__or">/</span>
           <button role="radio" aria-checked="false" data-k="n" data-v="2">3</button>
         </span>
         <span>cours par semaine</span>
@@ -50,10 +50,12 @@ const first = mainPricing.rows[0];
         <span>réglé</span>
         <span class="calc__opts" role="radiogroup" aria-label="Paiement">
           <button role="radio" aria-checked="true" data-k="pay" data-v="year">à l’année</button>
-          <span class="calc__or">/</span>
           <button role="radio" aria-checked="false" data-k="pay" data-v="term">au trimestre</button>
         </span>
       </span>
+    </p>
+    <p class="prose muted calc__ages">
+      Le tarif enfant s’applique jusqu’à 7 ans. À partir de 8 ans, c’est le tarif « 8 ans, ados & adultes »{kidsGroup && `, y compris dans les cours « ${kidsGroup.short} ${kidsGroup.label} » des horaires`}.
     </p>
 
     <div class="calc__out" aria-live="polite">
@@ -117,21 +119,28 @@ const first = mainPricing.rows[0];
     letter-spacing: var(--tr-h1);
     text-transform: uppercase;
   }
-  .calc__line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.32em; }
-  .calc__opts { display: inline-flex; align-items: baseline; gap: 0.2em; }
-  .calc__or { color: var(--fg-muted); font-weight: 200; }
+  .calc__line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.14em 0.32em; padding-block: 0.07em; }
+  .calc__opts { display: inline-flex; flex-wrap: wrap; align-items: stretch; gap: 0.16em; max-width: 100%; }
+  /* Options = vrais boutons : bordure pour celles à choisir (texte gris foncé, contraste > 4,5:1), fond plein pour celle choisie. */
   .calc__opts button {
-    white-space: nowrap;
-    font-weight: 200;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.06em 0.34em;
+    border: 1px solid var(--fg-muted);
+    border-radius: 0.14em;
+    font-weight: 300;
+    line-height: 1.05;
+    text-align: left;
     text-transform: uppercase;
     letter-spacing: inherit;
-    color: color-mix(in srgb, var(--fg) 28%, transparent);
-    background: linear-gradient(currentColor, currentColor) 0 92% / 0 2px no-repeat;
-    transition: color 0.35s var(--ease-out), background-size 0.6s var(--ease-expo);
+    color: var(--fg-muted);
+    transition: color 0.3s var(--ease-out), background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
   }
-  .calc__opts button:hover { color: var(--plum); }
-  .calc__opts button[aria-checked='true'] { color: var(--fg); background-size: 100% 2px; }
-  .calc__opts button:disabled { opacity: 0.25; cursor: not-allowed; }
+  .calc__opts button:hover { color: var(--plum); border-color: var(--plum); }
+  .calc__opts button[aria-checked='true'] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+  .calc__opts button:disabled { opacity: 0.35; cursor: not-allowed; color: var(--fg-muted); border-color: var(--fg-muted); }
+  .calc__ages { max-width: 40rem; margin-top: 1.25rem; }
 
   .calc__out { margin-top: auto; display: grid; grid-template-columns: auto minmax(0, 24rem); align-items: end; gap: 1.5rem clamp(2rem, 5vw, 5rem); padding-top: 2rem; }
   .calc__price {
@@ -217,4 +226,8 @@ const first = mainPricing.rows[0];
     tween(value);
   };
   btns.forEach((b) => b.addEventListener('click', () => { state[b.dataset.k!] = b.dataset.v!; render(); }));
+  // Arrivée depuis les horaires (?age=petits|enfants|ados|adultes) : le bon tarif est déjà choisi.
+  const age = new URLSearchParams(location.search).get('age');
+  const who = age === 'petits' || age === 'enfants' ? 'kids' : age === 'ados' || age === 'adultes' ? 'main' : '';
+  if (who && who !== state.who) { state.who = who; render(); }
 </script>

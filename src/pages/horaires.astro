@@ -309,6 +309,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     const url = new URL(location.href);
     if (id === 'all') url.searchParams.delete('age'); else url.searchParams.set('age', id);
     history.replaceState(null, '', url);
+    // Le choix d'âge suit vers la page Tarifs, qui présélectionne le bon tarif.
+    document.querySelectorAll<HTMLAnchorElement>('a[href^="/daleas-danse-annecy-tarifs/"]').forEach((a) => {
+      a.href = `/daleas-danse-annecy-tarifs/${id === 'all' ? '' : `?age=${id}`}`;
+    });
   };
   const setFilter = (disc: string) => highlight(disc === 'all' ? null : [disc]);
   chips.forEach((c) => c.addEventListener('click', () => setAge(c.dataset.filter!)));
