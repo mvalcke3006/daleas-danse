@@ -9,7 +9,7 @@ import { images } from '../../data/images';
 const weekendShort: Record<string, string> = { '½ journée': 'le matin', 'Soirée': 'en soirée', 'Journée': 'la journée' };
 const fields = [
   { k: 'salle', label: 'Studio', opts: [...rooms.map((r) => ({ v: r.slug, t: `le ${r.name}` })), { v: 'any', t: 'n’importe quel studio' }] },
-  { k: 'act', label: 'Activité', opts: ['un cours de yoga', 'un cours de pilates', 'un cours de danse', 'une répétition', 'un stage', 'une autre activité'].map((t) => ({ v: t, t })) },
+  { k: 'act', label: 'Activité', opts: ['un cours de yoga', 'un cours de pilates', 'un cours de danse', 'une répétition', 'un stage', 'un événement', 'une activité d’entreprise', 'une autre activité'].map((t) => ({ v: t, t })) },
   {
     k: 'form',
     label: 'Formule',
@@ -22,7 +22,8 @@ const fields = [
   { k: 'freq', label: 'Fréquence', opts: ['ponctuellement', 'chaque semaine'].map((t) => ({ v: t, t })) },
 ];
 // Texte après chaque trou : la ponctuation reste collée au trou (pas de virgule seule en début de ligne).
-const after = [' pour ', ', ', ', ', '.'].map((s) => ({ punct: s.match(/^[^\s]*/)![0], rest: s.replace(/^[^\s]*/, '') }));
+const after = [' pour ', ', ', ', ', ' '].map((s) => ({ punct: s.match(/^[^\s]*/)![0], rest: s.replace(/^[^\s]*/, '') }));
+const weekdays = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
 ---
 <Base
   title="Réserver un studio"
@@ -36,7 +37,12 @@ const after = [' pour ', ', ', ', ', '.'].map((s) => ({ punct: s.match(/^[^\s]*/
     <form class="msg" data-msg data-to={site.rentalPhone} data-mail={site.email} onsubmit="return false">
       <p class="label muted">Composer sa demande</p>
       <p class="msg__text">
-        Bonjour, je souhaite louer{' '}
+        Bonjour, je m’appelle{' '}
+        <span class="msg__unit"><label class="msg__sel msg__sel--in">
+          <span class="sr-only">Prénom et nom</span>
+          <input type="text" data-k="nom" class="msg__name" placeholder="Prénom Nom" autocomplete="name" />
+        </label>.</span>{' '}
+        Je souhaite louer{' '}
         {fields.map((f, i) => (
           <>
             <span class="msg__unit"><label class="msg__sel">
@@ -45,12 +51,40 @@ const after = [' pour ', ', ', ', ', '.'].map((s) => ({ punct: s.match(/^[^\s]*/
             </label>{after[i].punct}</span>{after[i].rest}
           </>
         ))}
+        <span data-when="date">le{' '}
+          <span class="msg__unit"><label class="msg__sel msg__sel--in">
+            <span class="sr-only">Date souhaitée</span>
+            <input type="date" data-k="date" />
+          </label>,</span>
+        </span>
+        <span data-when="jour" hidden>le{' '}
+          <span class="msg__unit"><label class="msg__sel">
+            <span class="sr-only">Jour de la semaine</span>
+            <select data-k="jour">{weekdays.map((d) => <option value={d}>{d}</option>)}</select>
+          </label>,</span>
+        </span>{' '}
+        de{' '}
+        <span class="msg__unit"><label class="msg__sel msg__sel--in">
+          <span class="sr-only">Heure de début</span>
+          <input type="time" data-k="debut" step="900" />
+        </label></span>{' '}
+        à{' '}
+        <span class="msg__unit"><label class="msg__sel msg__sel--in">
+          <span class="sr-only">Heure de fin</span>
+          <input type="time" data-k="fin" step="900" />
+        </label>,</span>{' '}
+        pour{' '}
+        <span class="msg__unit"><label class="msg__sel msg__sel--in">
+          <span class="sr-only">Nombre de personnes</span>
+          <input type="number" data-k="nb" class="msg__nb" min="1" inputmode="numeric" placeholder="…" />
+        </label></span>{' '}
+        personnes.
       </p>
       <div class="ctas msg__send">
         <a href={sms(site.rentalPhone)} class="btn" data-sms>Envoyer par SMS</a>
         <a href={`mailto:${site.email}`} class="tlink" data-mail-link>Par e-mail</a>
       </div>
-      <p class="label muted">Le message s’ouvre dans votre application, prêt à envoyer.</p>
+      <p class="label muted">Le message s’ouvre dans votre application, prêt à envoyer. Vous pouvez laisser vide ce que vous ne savez pas encore.</p>
     </form>
 
     <div class="rv__side">
@@ -96,7 +130,26 @@ const after = [' pour ', ', ', ', ', '.'].map((s) => ({ punct: s.match(/^[^\s]*/
   }
   .msg__sel::after { content: ''; position: absolute; right: 0.15em; top: 50%; width: 0.38em; height: 0.38em; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-75%) rotate(45deg); pointer-events: none; }
   .msg__sel select:hover { color: var(--plum); }
-  .msg__sel select:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .msg__sel select:focus-visible, .msg__sel input:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  /* Champs libres (nom, date, heures, nombre) : même trait que les listes, sans flèche. */
+  .msg__sel--in::after { content: none; }
+  .msg__sel input {
+    display: block;
+    max-width: 100%;
+    min-height: 1.6em;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    border-radius: 0;
+    background: transparent;
+    color: var(--fg);
+    font: inherit;
+    letter-spacing: inherit;
+  }
+  .msg__sel input::placeholder { color: var(--fg-muted); opacity: 1; }
+  .msg__name { width: 11em; }
+  .msg__nb { width: 3.2em; text-align: center; }
+  [data-when][hidden] { display: none; }
   .msg__sel option { color: #000; }
   .msg__send { margin-top: 0.5rem; }
   @media (max-width: 900px) { .rv { grid-template-columns: minmax(0, 1fr); } }
@@ -116,11 +169,31 @@ const after = [' pour ', ', ', ', ', '.'].map((s) => ({ punct: s.match(/^[^\s]*/
       const s = selects.find((x) => x.dataset.k === k);
       return s ? s.options[s.selectedIndex].text : '';
     };
+    const val = (k: string) => (form.querySelector<HTMLInputElement>(`input[data-k="${k}"]`)?.value || '').trim();
+    const hour = (t: string) => t.replace(/^0?(\d+):(\d+)$/, (_, h, m) => `${h}h${m === '00' ? '' : m}`);
+    const dateInput = form.querySelector<HTMLInputElement>('input[data-k="date"]');
+    if (dateInput) {
+      const n = new Date();
+      dateInput.min = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+    }
+    const weekly = () => selects.find((x) => x.dataset.k === 'freq')?.value === 'chaque semaine';
     const build = () => {
-      const msg = `Bonjour, je souhaite louer ${text('salle')} de l’Espace Daléas pour ${text('act')}, ${text('form')}, ${text('freq')}. Merci de me dire quelles sont vos disponibilités.`;
+      // « chaque semaine » : on demande un jour de la semaine plutôt qu'une date.
+      form.querySelectorAll<HTMLElement>('[data-when]').forEach((el) => { el.hidden = (el.dataset.when === 'jour') !== weekly(); });
+      const nom = val('nom'), date = val('date'), debut = val('debut'), fin = val('fin'), nb = val('nb');
+      let when = '';
+      if (weekly()) when = `, le ${text('jour')}`;
+      else if (date) {
+        const [y, m, d] = date.split('-').map(Number);
+        when = `, le ${new Date(y, m - 1, d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`;
+      }
+      const hours = debut && fin ? `, de ${hour(debut)} à ${hour(fin)}` : debut ? `, à partir de ${hour(debut)}` : fin ? `, jusqu’à ${hour(fin)}` : '';
+      const people = Number(nb) > 0 ? `, pour ${Number(nb)} personne${Number(nb) > 1 ? 's' : ''}` : '';
+      const msg = `Bonjour, ${nom ? `je m’appelle ${nom}. Je` : 'je'} souhaite louer ${text('salle')} de l’Espace Daléas pour ${text('act')}, ${text('form')}, ${text('freq')}${when}${hours}${people}. Merci de me dire quelles sont vos disponibilités.`;
       smsLink.href = `sms:${to}?&body=${encodeURIComponent(msg)}`;
       mailLink.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent('Location de studio')}&body=${encodeURIComponent(msg)}`;
     };
+    form.querySelectorAll('input').forEach((i) => i.addEventListener('input', build));
     selects.forEach((s) => s.addEventListener('change', build));
     build();
   }
