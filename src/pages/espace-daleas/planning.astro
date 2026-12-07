@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import TitleHero from '../../components/TitleHero.astro';
+import { days, season } from '../../data/site';
+import { teachers, teacherUrl } from '../../data/brands';
+
+// Planning des cours des AUTRES professeurs de l'Espace.
+// (La danse de Diane et Delphine et le yoga de Maryse sont sur Daléas Danse.)
+// Ajouter ici chaque cours : { day, start, end, title, who, href }.
+type Day = (typeof days)[number];
+type Entry = { day: Day; start: string; end: string; title: string; who: string; href: string };
+const entries: Entry[] = teachers.flatMap((t) => t.classes.map((c) => ({ ...c, who: t.org ? `${t.name} · ${t.org}` : t.name, href: teacherUrl(t) })));
+
+const byDay = days.map((day) => ({
+  day,
+  entries: entries.filter((e) => e.day === day).sort((a, b) => a.start.localeCompare(b.start)),
+}));
+---
+<Base
+  title="Planning"
+  description="Le planning de la semaine à l’Espace Daléas, Annecy : les cours des professeurs de l’Espace."
+  image="/og/horaires.jpg"
+  brand="espace"
+>
+  <TitleHero title="Planning" accent="la semaine à l’Espace" left={`Saison ${season}`} right={entries.length ? `${entries.length} créneaux` : 'À compléter'} />
+
+  <section class="wrap sec sec--tight">
+    <p class="prose muted pl__note">
+      Les cours des professeurs de l’Espace. Pour la danse avec Diane et Delphine et le yoga avec Maryse, voir les
+      <a href="/horaires/" class="tlink">horaires de Daléas Danse</a>.
+    </p>
+
+    <div class="pl">
+      {byDay.map((d) => (
+        <div class="pl__day">
+          <p class="pl__dname">{d.day}</p>
+          <ul>
+            {d.entries.length ? d.entries.map((e) => (
+              <li>
+                <a href={e.href} class="pl__slot">
+                  <span class="pl__time">{e.start} – {e.end}</span>
+                  <span class="pl__t">{e.title}</span>
+                  <span class="pl__w">{e.who}</span>
+                </a>
+              </li>
+            )) : <li class="pl__empty label">Créneaux à venir</li>}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pl__note { max-width: 44rem; margin-bottom: 2rem; }
+  .pl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .pl__dname { padding-bottom: 0.75rem; margin-bottom: 0.75rem; border-bottom: 1px solid var(--ink); font-size: clamp(1.1rem, 1.6vw, 1.4rem); font-weight: 300; text-transform: uppercase; letter-spacing: var(--tr-h3); }
+  .pl__day ul { display: grid; gap: 6px; }
+  .pl__slot { display: grid; gap: 0.2rem; padding: 0.75rem 0.85rem; border-radius: 4px; background: var(--surface); border-left: 2px solid var(--ink); transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out); }
+  .pl__slot:hover { background: var(--plum); color: #fff; }
+  .pl__time { font-size: 12px; letter-spacing: var(--tr-caps); font-variant-numeric: tabular-nums; }
+  .pl__t { font-size: 15px; font-weight: 500; line-height: 1.25; }
+  .pl__w { font-size: 13px; opacity: 0.75; line-height: 1.35; }
+  .pl__empty { display: grid; place-items: center; min-height: 9rem; border-radius: 4px; color: var(--fg-muted); background: repeating-linear-gradient(135deg, var(--surface) 0 12px, transparent 12px 24px); }
+  @media (max-width: 1000px) { .pl { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; } }
+  @media (max-width: 560px) { .pl { grid-template-columns: 1fr; } .pl__empty { min-height: 4rem; } }
+</style>

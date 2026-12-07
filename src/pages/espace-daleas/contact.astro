@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import TitleHero from '../../components/TitleHero.astro';
+import { teachers, teacherUrl } from '../../data/brands';
+import { site, tel } from '../../data/site';
+
+const reachable = teachers.filter((t) => t.phone);
+---
+<Base
+  title="Contact"
+  description="Contacter l’Espace Daléas à Annecy : professeurs, adresse et accès."
+  image="/og/contact.jpg"
+  brand="espace"
+>
+  <TitleHero title="Contact" accent="joindre l’Espace" left="Espace Daléas" right={site.address.city} />
+
+  <section class="wrap sec sec--tight ct">
+    <div class="pcards">
+      <a href={tel(site.rentalPhone)} class="pcard">
+        <span class="label">Accueil de l’Espace</span>
+        <span class="xl pcard__tel">{site.rentalPhone}</span>
+      </a>
+      {reachable.map((t) => (
+        <a href={tel(t.phone!)} class="pcard">
+          <span class="label">{t.name} — {t.discipline}</span>
+          <span class="xl pcard__tel">{t.phone}</span>
+        </a>
+      ))}
+    </div>
+
+    <div class="ct__side">
+      <p class="label muted">Adresse</p>
+      <address class="lead">{site.address.venue}<br />{site.address.street}<br />{site.address.zip} {site.address.city}</address>
+      <div class="ctas">
+        <a href={site.mapsUrl} target="_blank" rel="noopener" class="btn">Itinéraire</a>
+        <a href={`mailto:${site.email}`} class="tlink">{site.email}</a>
+      </div>
+      <p class="prose muted">Pour un cours précis, le plus simple est de contacter directement le professeur depuis <a href="/espace-daleas/professeurs/" class="tlink">sa fiche</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ct { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: start; }
+  .ct__side { display: grid; gap: 1.25rem; justify-items: start; }
+  .ct__side address { font-style: normal; }
+  @media (max-width: 900px) { .ct { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,26 @@
+---
+import Base from '../../../layouts/Base.astro';
+import TitleHero from '../../../components/TitleHero.astro';
+import PhotoCard from '../../../components/PhotoCard.astro';
+import { teachers, teacherUrl } from '../../../data/brands';
+---
+<Base
+  title="Les professeurs"
+  description="Les professeurs de l’Espace Daléas à Annecy : danse avec Diane et Delphine, yoga avec Maryse Daléas, et les autres pratiques de la maison."
+  image="/og/ecole.jpg"
+  brand="espace"
+>
+  <TitleHero title="Professeurs" accent="toute la maison" left="Espace Daléas" right={`${teachers.length} professeurs`} />
+
+  <section class="wrap sec sec--tight">
+    <div class="pr__grid">
+      {teachers.map((t) => (
+        <PhotoCard href={teacherUrl(t)} photo={t.img} pos={t.pos} label={t.org ? `${t.discipline} · ${t.org}` : t.discipline} title={t.name} meta={t.short} todo={t.todo} />
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pr__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: clamp(2rem, 4vw, 3rem) clamp(1rem, 2vw, 1.5rem); }
+</style>

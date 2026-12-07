@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import TitleHero from '../../components/TitleHero.astro';
+import RentalPrices from '../../components/RentalPrices.astro';
+import { rental } from '../../data/brands';
+
+const faq = [
+  ['Le tarif change-t-il selon le studio ?', 'Non : les trois studios sont au même prix.'],
+  ['Peut-on louer chaque semaine ?', 'Oui, à l’heure, ponctuellement ou de façon régulière toute la saison, selon les disponibilités.'],
+  ['Que comprend la location ?', 'Le studio, ses équipements et l’accès au grand vestiaire avec douches.'],
+];
+---
+<Base
+  title="Tarifs de location"
+  description={`Tarifs de location des studios de l’Espace Daléas à Annecy : ${rental.hourly.price} € de l’heure, et au week-end ${rental.weekend.map((w) => `${w.label.toLowerCase()} ${w.price} €`).join(', ')}.`}
+  image="/og/tarifs.jpg"
+  brand="location"
+>
+  <TitleHero title="Tarifs" accent="simples et clairs" left="Daléas Location" right={`Dès ${rental.hourly.price} € / heure`} />
+
+  <section class="wrap sec sec--tight">
+    <RentalPrices />
+  </section>
+
+  <section class="wrap sec">
+    <p class="label muted lt__h">Questions fréquentes</p>
+    <ul class="rows">
+      {faq.map(([q, a], i) => (
+        <li data-reveal style={`--d:${i * 0.06}s`}>
+          <span class="label muted">{String(i + 1).padStart(2, '0')}</span>
+          <span class="lt__q">{q}</span>
+          <span class="prose muted">{a}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="ctas lt__cta">
+      <a href="/location/reservation/" class="btn">Faire une demande</a>
+      <a href="/location/salles/" class="tlink">Voir les salles</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lt__h { margin-bottom: 1rem; }
+  .lt__q { font-size: clamp(1.1rem, 1.6vw, 1.4rem); font-weight: 300; text-transform: uppercase; letter-spacing: var(--tr-h3); }
+  .lt__cta { margin-top: 2.5rem; }
+</style>

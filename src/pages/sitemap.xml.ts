@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { site } from '../data/site';
+import { teachers, rooms, teacherUrl, roomUrl } from '../data/brands';
 
 const pages = import.meta.glob('./**/*.astro', { eager: false });
 
@@ -10,6 +11,7 @@ export const GET: APIRoute = () => {
     .map((f) => f.replace(/^\.\//, '').replace(/\.astro$/, ''))
     .filter((f) => f !== '404' && !f.includes('['))
     .map((f) => (f === 'index' ? '/' : `/${f.replace(/\/index$/, '')}/`))
+    .concat(teachers.filter((t) => !t.href).map(teacherUrl), rooms.map(roomUrl))
     .sort((a, b) => a.length - b.length);
   const body =
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +

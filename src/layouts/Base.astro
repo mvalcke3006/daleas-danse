@@ -4,24 +4,28 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Edges from '../components/Edges.astro';
 import { site, schedule } from '../data/site';
+import { brands, type BrandKey } from '../data/brands';
 
 interface Props {
   title: string;
   description: string;
   image?: string;
   footer?: boolean;
+  header?: boolean;
+  brand?: BrandKey;
 }
-const { title, description, image = '/og/accueil.jpg', footer = true } = Astro.props;
+const { title, description, image = '/og/accueil.jpg', footer = true, header = true, brand: key = 'danse' } = Astro.props;
+const brand = brands[key];
 const origin = (process.env.SITE_URL || site.url).replace(/\/$/, '');
 const ogImage = `${origin}${image}`;
-const ogAlt = title === site.name ? 'Daléas Danse, école de danse à Annecy depuis 1965' : `${title} — Daléas Danse, Annecy`;
-const fullTitle = title === site.name ? `${site.name} — École de danse à Annecy depuis 1965` : `${title} — ${site.name}`;
+const ogAlt = title === brand.name ? `${brand.name}, ${brand.tagline.toLowerCase()} à Annecy` : `${title} — ${brand.name}, Annecy`;
+const fullTitle = title === brand.name ? `${brand.name} — ${brand.tagline} à Annecy` : title.includes('Daléas') ? title : `${title} — ${brand.name}`;
 const canonical = `${origin}${Astro.url.pathname}`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'DanceSchool',
-  name: 'Daléas Danse',
+  '@type': key === 'danse' ? 'DanceSchool' : 'LocalBusiness',
+  name: brand.name,
   url: `${origin}/`,
   logo: `${origin}/icon-512.png`,
   image: `${origin}/og/accueil.jpg`,
@@ -55,7 +59,7 @@ const breadcrumb = crumbs.length
   : null;
 ---
 <!doctype html>
-<html lang="fr" class="no-js">
+<html lang="fr" class="no-js" data-brand={key} style={`--plum:${brand.accent}`}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -75,7 +79,7 @@ const breadcrumb = crumbs.length
     <meta property="og:image:alt" content={ogAlt} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
-    <meta property="og:site_name" content="Daléas Danse" />
+    <meta property="og:site_name" content={brand.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -100,11 +104,11 @@ const breadcrumb = crumbs.length
     </svg>
     <div class="bglight" aria-hidden="true"><i class="bglight__spot" data-spot></i></div>
     <a href="#contenu" class="skip btn">Aller au contenu</a>
-    <Header />
+    {header && <Header brand={key} />}
     <main id="contenu">
       <slot />
     </main>
-    {footer && <Footer />}
+    {footer && <Footer brand={key} />}
     <Edges />
     <div class="lightfx" aria-hidden="true"><i class="lightfx__glow" data-glow></i></div>
     <div class="grain" aria-hidden="true"></div>

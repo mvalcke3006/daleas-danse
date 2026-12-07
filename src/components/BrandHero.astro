@@ -1,0 +1,58 @@
+---
+// Grand en-tête photo des pages d'accueil Espace / Location.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  kicker: string;
+  title: string;
+  accent?: string;
+  image: ImageMetadata;
+  pos?: string;
+  alt?: string;
+}
+const { kicker, title, accent, image, pos = '50% 50%', alt = '' } = Astro.props;
+---
+<header class="bh" data-dark-hero>
+  <div class="bh__media">
+    <Image src={image} alt={alt} widths={[800, 1400, 2000]} sizes="100vw" loading="eager" style={`object-position:${pos}`} />
+  </div>
+  <div class="bh__shade" aria-hidden="true"></div>
+  <div class="wrap bh__in">
+    <p class="kicker bh__k">{kicker}</p>
+    <h1 class="bh__t">{title}{accent && <em>{accent}</em>}</h1>
+    {Astro.slots.has('default') && <div class="lead bh__p"><slot /></div>}
+    {Astro.slots.has('ctas') && <div class="ctas bh__ctas"><slot name="ctas" /></div>}
+  </div>
+</header>
+
+<style>
+  .bh { position: relative; min-height: 92dvh; display: flex; align-items: flex-end; color: #fff; isolation: isolate; overflow: hidden; }
+  .bh__media { position: absolute; inset: 0; z-index: -2; }
+  .bh__media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .bh__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.35) 14%, rgba(0, 0, 0, 0.1) 40%, rgba(0, 0, 0, 0.8) 100%);
+  }
+  .bh__in { display: grid; gap: 1.25rem; padding-bottom: clamp(2.5rem, 7vh, 5rem); }
+  .bh__t {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1em 0.4em;
+    font-size: clamp(3rem, 9vw, 8.5rem);
+    font-weight: 200;
+    line-height: 0.9;
+    letter-spacing: var(--tr-display);
+    text-transform: uppercase;
+    font-feature-settings: 'case' 1;
+  }
+  .bh__t em { font-size: 0.26em; font-weight: 300; letter-spacing: var(--tr-h2); color: rgba(255, 255, 255, 0.85); }
+  .bh__p { max-width: 36rem; color: rgba(255, 255, 255, 0.9); }
+  .bh__ctas :global(.btn) { background: #fff; color: #000; }
+  .bh__ctas :global(.btn:hover) { background: var(--plum); color: #fff; }
+  .bh__ctas :global(.tlink) { color: #fff; }
+</style>

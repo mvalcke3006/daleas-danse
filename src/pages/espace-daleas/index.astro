@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import BrandHero from '../../components/BrandHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import PhotoCard from '../../components/PhotoCard.astro';
+import { teachers, teacherUrl, brands } from '../../data/brands';
+import { site } from '../../data/site';
+import { images } from '../../data/images';
+
+---
+<Base
+  title={brands.espace.name}
+  description="L’Espace Daléas à Annecy : les professeurs qui enseignent dans nos trois studios du centre-ville, leurs cours et leurs contacts."
+  image="/og/location.jpg"
+  brand="espace"
+>
+  <BrandHero kicker="Annecy — depuis 1965" title="Espace Daléas" accent="un lieu, plusieurs pratiques" image={images.ecoleAdultes} pos="50% 40%" alt="Un cours dans un studio de l’Espace Daléas">
+    Trois studios au cœur d’Annecy, et les professeurs qui y enseignent leur pratique.
+    <Fragment slot="ctas">
+      <a href="/espace-daleas/professeurs/" class="btn">Les professeurs</a>
+      <a href="/espace-daleas/planning/" class="tlink">Le planning</a>
+    </Fragment>
+  </BrandHero>
+
+  <section class="sec wrap">
+    <SectionHead n="01" label="Les professeurs">
+      Ceux qui font <em>vivre l’Espace</em>
+      <Fragment slot="aside">
+        <p>Chaque professeur a sa page : sa pratique, son parcours, ses cours et comment le joindre.</p>
+        <p>Les cours de danse de Diane et Delphine et le yoga de Maryse sont sur <a href="/danse/" class="tlink">Daléas Danse</a>.</p>
+        <a href="/espace-daleas/professeurs/" class="tlink">Voir tous les professeurs</a>
+      </Fragment>
+    </SectionHead>
+    <div class="es__grid">
+      {teachers.map((t) => (
+        <PhotoCard href={teacherUrl(t)} photo={t.img} pos={t.pos} label={t.org ? `${t.discipline} · ${t.org}` : t.discipline} title={t.name} meta={t.short} todo={t.todo} />
+      ))}
+    </div>
+  </section>
+
+  <section class="es__place on-black stage">
+    <div class="wrap es__place-in">
+      <div class="es__place-media lit" data-clip>
+        <Image src={images.salle1} alt="Un des studios de l’Espace Daléas" widths={[700, 1200]} sizes="(max-width: 900px) 100vw, 50vw" />
+      </div>
+      <div class="es__place-txt">
+        <p class="label muted">02 — Le lieu</p>
+        <p class="h2" data-reveal>Trois studios, <em>en plein centre</em></p>
+        <p class="prose muted" data-reveal>{site.address.street}, {site.address.zip} {site.address.city}. Un grand vestiaire avec douches, et des studios qui se louent aussi à l’heure ou le week-end.</p>
+        <div class="ctas">
+          <a href="/espace-daleas/le-lieu/" class="btn">Découvrir le lieu</a>
+          <a href={brands.location.home} class="tlink">Louer un studio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .es__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 1.5rem); }
+
+  .es__place { padding-block: var(--section); }
+  .es__place-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: center; }
+  .es__place-media { aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; }
+  .es__place-media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .es__place-txt { display: grid; gap: 1.5rem; justify-items: start; }
+  @media (max-width: 900px) { .es__place-in { grid-template-columns: 1fr; } }
+</style>

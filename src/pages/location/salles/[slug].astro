@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import TitleHero from '../../../components/TitleHero.astro';
+import RentalPrices from '../../../components/RentalPrices.astro';
+import PhotoCard from '../../../components/PhotoCard.astro';
+import { rooms, roomUrl, type Room } from '../../../data/brands';
+import { img } from '../../../data/images';
+
+export function getStaticPaths() {
+  return rooms.map((r) => ({ params: { slug: r.slug }, props: { r } }));
+}
+const { r } = Astro.props as { r: Room };
+const others = rooms.filter((o) => o.slug !== r.slug);
+const facts = [
+  ['Surface', r.surface ?? 'À préciser'],
+  ['Capacité', r.capacity ?? 'À préciser'],
+  ['Équipement', r.features.join(', ')],
+  ['Vestiaire', 'Grand vestiaire avec douches'],
+];
+---
+<Base title={r.name} description={`${r.name} de l’Espace Daléas à louer à Annecy : ${r.features.join(', ').toLowerCase()}. Dès 25 € de l’heure.`} image="/og/location.jpg" brand="location">
+  <TitleHero title={r.name} accent="à louer" left="Daléas Location" right="Dès 25 € / heure" />
+
+  <section class="wrap rs__gal">
+    {r.gallery.map((g, i) => (
+      <div class:list={['rs__ph', i === 0 && 'rs__ph--main']} data-clip>
+        <Image src={img(g)} alt={i === 0 ? `${r.name}, Espace Daléas` : ''} widths={i === 0 ? [900, 1600] : [500, 900]} sizes={i === 0 ? '(max-width: 800px) 100vw, 66vw' : '(max-width: 800px) 100vw, 33vw'} loading={i === 0 ? 'eager' : 'lazy'} style={i === 0 && r.pos ? `object-position:${r.pos}` : ''} />
+      </div>
+    ))}
+    {r.todo && <p class="chip rs__todo">Photos provisoires — vraies photos du studio à venir</p>}
+  </section>
+
+  <section class="wrap sec rs__info">
+    <ul class="rows rs__facts">
+      {facts.map(([k, v]) => (
+        <li><span class="label muted">{k}</span><span class="rs__v">{v}</span></li>
+      ))}
+    </ul>
+    <div class="rs__cta">
+      <p class="lead">Disponible à l’heure, ponctuellement ou chaque semaine, et le week-end à la demi-journée, en soirée ou à la journée.</p>
+      <div class="ctas">
+        <a href={`/location/reservation/?salle=${r.slug}`} class="btn">Réserver ce studio</a>
+        <a href="/location/tarifs/" class="tlink">Les tarifs</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec sec--tight">
+    <RentalPrices />
+  </section>
+
+  <section class="wrap sec">
+    <p class="label muted rs__oh">Les autres studios</p>
+    <div class="rs__others">
+      {others.map((o) => <PhotoCard href={roomUrl(o)} photo={o.img} pos={o.pos} label="Studio" title={o.name} ratio="3 / 2" />)}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rs__gal { position: relative; display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; height: clamp(22rem, 62vh, 40rem); }
+  .rs__ph { border-radius: 4px; overflow: hidden; background: var(--placeholder); }
+  .rs__ph--main { grid-row: 1 / span 2; }
+  .rs__ph :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .rs__todo { position: absolute; left: calc(var(--side) + 12px); bottom: 12px; z-index: 3; --chip-bg: #fff; color: #000; white-space: normal; }
+  .rs__info { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: start; }
+  .rs__facts { --rc: 9rem minmax(0, 1fr); }
+  .rs__v { font-size: clamp(1.05rem, 1.5vw, 1.3rem); font-weight: 300; }
+  .rs__cta { display: grid; gap: 1.5rem; }
+  .rs__oh { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--ink); }
+  .rs__others { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  @media (max-width: 800px) {
+    .rs__gal { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; height: auto; }
+    .rs__ph--main { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3; }
+    .rs__ph:not(.rs__ph--main) { aspect-ratio: 1; }
+    .rs__info, .rs__others { grid-template-columns: 1fr; }
+  }
+</style>

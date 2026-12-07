@@ -1,0 +1,39 @@
+---
+// Tarifs de location, identiques pour les 3 studios.
+import { rental } from '../data/brands';
+---
+<div class="rp">
+  <div class="rp__card rp__card--main" data-reveal>
+    <p class="label">{rental.hourly.label}</p>
+    <p class="rp__price"><span class="xl">{rental.hourly.price}</span><span>€ / heure</span></p>
+    <p class="rp__note">{rental.hourly.note}</p>
+  </div>
+  <div class="rp__card" data-reveal style="--d:.06s">
+    <p class="label muted">Le week-end</p>
+    <ul class="rp__list">
+      {rental.weekend.map((w) => (
+        <li>
+          <span class="rp__l">{w.label}<span class="muted">{w.when}</span></span>
+          <span class="rp__v">{w.price} €</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+<p class="label muted rp__foot">Même tarif quel que soit le studio.</p>
+
+<style>
+  .rp { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 10px; }
+  .rp__card { display: grid; align-content: start; gap: 1.25rem; padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: 6px; background: var(--surface); }
+  .rp__card--main { background: var(--ink); color: var(--paper); }
+  .rp__price { display: flex; align-items: baseline; gap: 0.6rem; font-size: 1.1rem; text-transform: uppercase; letter-spacing: var(--tr-caps-l); }
+  .rp__price .xl { font-size: clamp(5rem, 11vw, 9rem); }
+  .rp__note { font-size: 15px; opacity: 0.85; }
+  .rp__list { border-top: 1px solid var(--ink); }
+  .rp__list li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .rp__l { display: grid; gap: 0.15rem; font-size: clamp(1.15rem, 1.8vw, 1.5rem); font-weight: 300; text-transform: uppercase; letter-spacing: var(--tr-h3); }
+  .rp__l .muted { font-size: 13px; letter-spacing: var(--tr-caps); }
+  .rp__v { font-size: clamp(1.8rem, 3.4vw, 3rem); font-weight: 200; letter-spacing: var(--tr-h2); font-variant-numeric: tabular-nums; }
+  .rp__foot { margin-top: 1rem; }
+  @media (max-width: 800px) { .rp { grid-template-columns: 1fr; } }
+</style>

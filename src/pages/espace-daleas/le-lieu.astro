@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import TitleHero from '../../components/TitleHero.astro';
+import PhotoCard from '../../components/PhotoCard.astro';
+import { rooms, roomUrl, brands } from '../../data/brands';
+import { site } from '../../data/site';
+import { images } from '../../data/images';
+
+const facts = [
+  ['Trois studios', 'Parquet, miroirs et sonorisation, pour la danse, le yoga et les pratiques corporelles.'],
+  ['Un grand vestiaire', 'Avec douches et toutes les commodités nécessaires.'],
+  ['En plein centre', `${site.address.street}, ${site.address.zip} ${site.address.city}.`],
+];
+---
+<Base
+  title="Le lieu"
+  description="L’Espace Daléas : trois studios et un grand vestiaire avec douches, en plein centre d’Annecy."
+  image="/og/location.jpg"
+  brand="espace"
+>
+  <TitleHero title="Le lieu" accent="trois studios à Annecy" left="Espace Daléas" right={site.address.street} />
+
+  <section class="wrap">
+    <div class="li__big" data-clip>
+      <Image src={images.salle1} alt="Un studio de l’Espace Daléas" widths={[900, 1600, 2000]} sizes="100vw" loading="eager" />
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <ol class="rows">
+      {facts.map(([k, v], i) => (
+        <li data-reveal style={`--d:${i * 0.06}s`}>
+          <span class="label muted">{String(i + 1).padStart(2, '0')}</span>
+          <span class="rows__big">{k}</span>
+          <span class="prose muted">{v}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap sec sec--tight">
+    <div class="li__h">
+      <p class="label muted">Les studios</p>
+      <a href={brands.location.home} class="tlink">Louer un studio — Daléas Location</a>
+    </div>
+    <div class="li__rooms">
+      {rooms.map((r) => (
+        <PhotoCard href={roomUrl(r)} photo={r.img} pos={r.pos} label="Studio" title={r.name} meta={r.features.join(' · ')} ratio="4 / 3" />
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap sec sec--tight li__map">
+    <p class="h2" data-reveal>Venir à <em>l’Espace</em></p>
+    <address class="lead">{site.address.venue}<br />{site.address.street}<br />{site.address.zip} {site.address.city}</address>
+    <a href={site.mapsUrl} target="_blank" rel="noopener" class="btn">Itinéraire</a>
+  </section>
+</Base>
+
+<style>
+  .li__big { aspect-ratio: 21 / 9; border-radius: 4px; overflow: hidden; }
+  .li__big :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .li__h { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--ink); }
+  .li__rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .li__map { display: grid; gap: 1.5rem; justify-items: start; }
+  .li__map address { font-style: normal; }
+  @media (max-width: 800px) {
+    .li__big { aspect-ratio: 4 / 3; }
+    .li__rooms { grid-template-columns: 1fr; }
+  }
+</style>

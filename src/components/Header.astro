@@ -1,34 +1,29 @@
 ---
 import { getImage } from 'astro:assets';
-import atelier from '../assets/img/espace-atelier-pinceaux.jpg';
 import fullLogo from '../assets/img/logo-emblem.png';
-import yoga from '../assets/img/coursyogaannecy-marysedaleas.jpg';
-import gala from '../assets/img/daleasdanse-slide4.jpg';
-import team from '../assets/img/daleasdanse-contactdianeetdelphine.jpg';
-import eveil from '../assets/img/cours-eveil.jpg';
-import studioClass from '../assets/img/cours-studio-nb.jpg';
-import sp2 from '../assets/img/spectacle-2.jpg';
-import sp5 from '../assets/img/spectacle-5.jpg';
-import alain from '../assets/img/stage-alain-gruttadauria.jpg';
-import { navigation, site, tel } from '../data/site';
+import { site } from '../data/site';
+import { brands, brandList, type BrandKey } from '../data/brands';
+import { img } from '../data/images';
 
+interface Props { brand: BrandKey }
+const { brand: key } = Astro.props;
+const brand = brands[key];
 const path = Astro.url.pathname;
-const previews = [gala, eveil, studioClass, sp2, alain, yoga, atelier, sp5, team];
-const shots = await Promise.all(previews.map((src) => getImage({ src, width: 640, format: 'webp' })));
+const links = [{ label: 'Accueil', href: brand.home, img: brand.homeImg }, ...brand.nav];
+const shots = await Promise.all(links.map((l) => getImage({ src: img(l.img), width: 640, format: 'webp' })));
 const mark = await getImage({ src: fullLogo, width: 164, format: 'webp' });
 const pad = (n: number) => String(n).padStart(2, '0');
-const quick = navigation.filter((n) => ['/ecole/', '/horaires/', '/daleas-danse-annecy-tarifs/', '/stages/', '/contact-tel/'].includes(n.href));
-const links = [{ label: 'Accueil', href: '/' }, ...navigation];
-const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const quick = brand.nav.filter((n) => n.quick);
+const isCurrent = (href: string) => (href === brand.home ? path === href : path.startsWith(href));
 ---
 <header class="nav" data-nav>
   <div class="nav__l">
-    <a href="/" class="nav__brand" aria-label="Daléas Danse, accueil">
+    <a href={brand.home} class="nav__brand" aria-label={`${brand.name}, accueil`}>
       <img src={mark.src} alt="" width="164" height="236" />
     </a>
     <p class="nav__meta" aria-hidden="true">
-      <span>École de danse</span>
-      <span>Annecy <span class="nav__clock" data-clock>—</span></span>
+      <span>{brand.name}</span>
+      <span>{brand.tagline} · Annecy <span class="nav__clock" data-clock>—</span></span>
     </p>
   </div>
 
@@ -54,6 +49,14 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
 
 <div class="menu on-black" id="menu" data-menu aria-hidden="true">
   <div class="menu__inner">
+    <nav class="menu__sites" aria-label="Les trois univers Daléas">
+      <a href="/" class="menu__site menu__site--home">Tous les univers</a>
+      {brandList.map((b) => (
+        <a href={b.home} class:list={['menu__site', b.key === key && 'is-current']} aria-current={b.key === key ? 'true' : undefined}>
+          <i aria-hidden="true"></i>{b.name}
+        </a>
+      ))}
+    </nav>
     <nav class="menu__nav" aria-label="Menu principal">
       {links.map((n, i) => (
         <a
@@ -69,8 +72,8 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
       {shots.map((s, i) => <img src={s.src} alt="" loading="lazy" class:list={[i === 0 && 'is-on']} data-shot={i} />)}
     </div>
     <div class="menu__foot">
-      {site.teachers.map((t) => (
-        <a href={tel(t.phone)} class="menu__info"><span class="label muted">{t.name}</span><span>{t.phone}</span></a>
+      {brand.contacts.map((c) => (
+        <a href={c.href} class="menu__info"><span class="label muted">{c.label}</span><span>{c.value}</span></a>
       ))}
       <p class="menu__info"><span class="label muted">Adresse</span><span>{site.address.street}, {site.address.city}</span></p>
       <p class="menu__info"><span class="label muted">Suivre</span><span>{site.socials.map((s, i) => <>{i > 0 && ' — '}<a href={s.href} target="_blank" rel="noopener">{s.label}</a></>)}</span></p>
@@ -94,6 +97,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     transition: transform 0.7s var(--ease-expo);
   }
   .nav.is-hidden { transform: translateY(-160%); }
+  .nav.is-on-dark { mix-blend-mode: normal; color: #fff; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45); }
   .nav > * { pointer-events: auto; }
 
   .nav__l { display: flex; align-items: flex-start; gap: clamp(1rem, 1.6vw, 1.5rem); justify-self: start; }
@@ -168,13 +172,37 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     height: 100dvh;
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: 1fr auto;
+    grid-template-rows: auto 1fr auto;
     column-gap: clamp(1rem, 2vw, 2rem);
     max-width: var(--max);
     margin-inline: auto;
     padding: clamp(6.5rem, 14vh, 9rem) var(--side) clamp(1.25rem, 3vh, 2rem);
     overflow-y: auto;
   }
+  .menu__sites {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .menu__site {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--rule);
+    font-size: 12px;
+    letter-spacing: var(--tr-caps);
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    transition: color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+  }
+  .menu__site i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .menu__site:hover, .menu__site.is-current { color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+  .menu__site--home { margin-right: auto; }
   .menu__nav { grid-column: 3 / span 6; display: flex; flex-direction: column; justify-content: safe center; }
   .menu__link {
     display: flex;
@@ -337,6 +365,17 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     });
     a.addEventListener('click', () => setOpen(false));
   });
+
+  const darkHero = document.querySelector<HTMLElement>('[data-dark-hero]');
+  if (darkHero) {
+    const syncDark = () => {
+      const r = darkHero.getBoundingClientRect();
+      nav.classList.toggle('is-on-dark', r.bottom > 90 && !menu.classList.contains('is-open'));
+    };
+    syncDark();
+    addEventListener('scroll', syncDark, { passive: true });
+    btn.addEventListener('click', () => requestAnimationFrame(syncDark));
+  }
 
   let last = scrollY;
   addEventListener('scroll', () => {

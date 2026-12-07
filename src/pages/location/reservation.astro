@@ -1,0 +1,117 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import TitleHero from '../../components/TitleHero.astro';
+import { rooms, rental } from '../../data/brands';
+import { site, sms } from '../../data/site';
+import { images } from '../../data/images';
+
+const fields = [
+  { k: 'salle', label: 'Studio', opts: [...rooms.map((r) => ({ v: r.slug, t: `le ${r.name}` })), { v: 'any', t: 'n’importe quel studio' }] },
+  { k: 'act', label: 'Activité', opts: ['un cours de yoga', 'un cours de pilates', 'un cours de danse', 'une répétition', 'un stage', 'une autre activité'].map((t) => ({ v: t, t })) },
+  {
+    k: 'form',
+    label: 'Formule',
+    opts: [
+      { v: 'heure', t: `à l’heure (${rental.hourly.price} €/h)` },
+      ...rental.weekend.map((w) => ({ v: w.label, t: `le week-end, ${w.label === '½ journée' ? '½ journée le matin' : `${w.label.toLowerCase()} ${w.when}`} (${w.price} €)` })),
+    ],
+  },
+  { k: 'freq', label: 'Fréquence', opts: ['ponctuellement', 'chaque semaine'].map((t) => ({ v: t, t })) },
+];
+---
+<Base
+  title="Réserver un studio"
+  description="Demander la location d’un studio de l’Espace Daléas à Annecy, par SMS ou par e-mail."
+  image="/og/location.jpg"
+  brand="location"
+>
+  <TitleHero title="Réserver" accent="un studio" left="Daléas Location" right={`SMS ${site.rentalPhone}`} />
+
+  <section class="wrap sec sec--tight rv">
+    <form class="msg" data-msg data-to={site.rentalPhone} data-mail={site.email} onsubmit="return false">
+      <p class="label muted">Composer sa demande</p>
+      <p class="msg__text">
+        Bonjour, je souhaite louer{' '}
+        {fields.map((f, i) => (
+          <>
+            <label class="msg__sel">
+              <span class="sr-only">{f.label}</span>
+              <select data-k={f.k}>{f.opts.map((o) => <option value={o.v}>{o.t}</option>)}</select>
+            </label>{['', ' pour ', ', ', ', '][i + 1] ?? '.'}
+          </>
+        ))}
+      </p>
+      <div class="ctas msg__send">
+        <a href={sms(site.rentalPhone)} class="btn" data-sms>Envoyer par SMS</a>
+        <a href={`mailto:${site.email}`} class="tlink" data-mail-link>Par e-mail</a>
+      </div>
+      <p class="label muted">Le message s’ouvre dans votre application, prêt à envoyer.</p>
+    </form>
+
+    <div class="rv__side">
+      <div class="rv__ph lit">
+        <Image src={images.salle1} alt="Un studio de l’Espace Daléas" widths={[600, 1000]} sizes="(max-width: 900px) 100vw, 40vw" />
+      </div>
+      <p class="label muted">Adresse</p>
+      <address class="prose">{site.address.venue}<br />{site.address.street}, {site.address.zip} {site.address.city}</address>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rv { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: start; }
+  .rv__side { display: grid; gap: 0.75rem; }
+  .rv__ph { aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden; margin-bottom: 1rem; }
+  .rv__ph :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .rv__side address { font-style: normal; }
+
+  .msg { display: grid; gap: 1.25rem; padding: clamp(1.25rem, 2.5vw, 2rem); border-radius: 4px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+  .msg__text { font-size: clamp(1.3rem, 2.1vw, 1.9rem); font-weight: 300; line-height: 1.6; letter-spacing: var(--tr-lead); }
+  .msg__sel { position: relative; display: inline-block; max-width: 100%; }
+  .msg__sel select {
+    appearance: none;
+    -webkit-appearance: none;
+    max-width: 100%;
+    padding: 0 1.1em 0 0;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    border-radius: 0;
+    background: transparent;
+    color: var(--fg);
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+    transition: color 0.3s var(--ease-out);
+  }
+  .msg__sel::after { content: ''; position: absolute; right: 0.15em; top: 50%; width: 0.38em; height: 0.38em; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-75%) rotate(45deg); pointer-events: none; }
+  .msg__sel select:hover { color: var(--plum); }
+  .msg__sel select:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .msg__sel option { color: #000; }
+  .msg__send { margin-top: 0.5rem; }
+  @media (max-width: 900px) { .rv { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLElement>('[data-msg]');
+  if (form) {
+    const selects = [...form.querySelectorAll<HTMLSelectElement>('select')];
+    const smsLink = form.querySelector<HTMLAnchorElement>('[data-sms]')!;
+    const mailLink = form.querySelector<HTMLAnchorElement>('[data-mail-link]')!;
+    const to = `+33${(form.dataset.to || '').replace(/\s/g, '').slice(1)}`;
+    const wanted = new URLSearchParams(location.search).get('salle');
+    const salle = selects.find((s) => s.dataset.k === 'salle');
+    if (wanted && salle && [...salle.options].some((o) => o.value === wanted)) salle.value = wanted;
+    const text = (k: string) => {
+      const s = selects.find((x) => x.dataset.k === k);
+      return s ? s.options[s.selectedIndex].text : '';
+    };
+    const build = () => {
+      const msg = `Bonjour, je souhaite louer ${text('salle')} de l’Espace Daléas pour ${text('act')}, ${text('form')}, ${text('freq')}. Merci de me dire quelles sont vos disponibilités.`;
+      smsLink.href = `sms:${to}?&body=${encodeURIComponent(msg)}`;
+      mailLink.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent('Location de studio')}&body=${encodeURIComponent(msg)}`;
+    };
+    selects.forEach((s) => s.addEventListener('change', build));
+    build();
+  }
+</script>

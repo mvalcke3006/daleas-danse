@@ -1,127 +1,74 @@
 ---
-import { Image } from 'astro:assets';
+// Accueil du site Daléas Location (URL conservée pour le référencement).
 import Base from '../layouts/Base.astro';
-import TitleHero from '../components/TitleHero.astro';
+import BrandHero from '../components/BrandHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import PhotoCard from '../components/PhotoCard.astro';
+import RentalPrices from '../components/RentalPrices.astro';
+import { rooms, roomUrl, brands } from '../data/brands';
 import { site, sms } from '../data/site';
-import atelier from '../assets/img/espace-atelier-pinceaux.jpg';
+import { images } from '../data/images';
 
-const features = [
-  ['Trois studios', 'Pour activités artistiques et de bien-être, yoga, répétitions.'],
-  ['Un grand vestiaire', 'Avec douches et toutes les commodités nécessaires.'],
-  ['À l’heure ou au week-end', 'Location hebdomadaire ou ponctuelle, stages de week-end selon disponibilités.'],
-];
-const fields = [
-  { k: 'act', label: 'Activité', opts: ['un cours de yoga', 'un cours de pilates', 'un cours de danse', 'une répétition', 'un stage', 'une autre activité'] },
-  { k: 'freq', label: 'Fréquence', opts: ['chaque semaine', 'ponctuellement', 'le temps d’un week-end'] },
-  { k: 'when', label: 'Moment', opts: ['le matin', 'à midi', 'l’après-midi', 'en soirée', 'le week-end'] },
+const steps = [
+  ['Choisir', 'Un studio, une formule : à l’heure ou au week-end.'],
+  ['Demander', 'Un SMS ou un e-mail avec l’activité et le moment souhaité.'],
+  ['Pratiquer', 'Le studio est à vous, vestiaire et douches compris.'],
 ];
 ---
 <Base
-  title="Location de salles"
-  description="L’Espace Daléas propose ses 3 studios à la location, en plein centre d’Annecy, pour les professeurs de disciplines artistiques et bien-être ainsi que les répétitions."
+  title={brands.location.name}
+  description="Daléas Location : trois studios à louer en plein centre d’Annecy, à l’heure (25 €) ou le week-end, pour la danse, le yoga, les répétitions et les stages."
   image="/og/location.jpg"
+  brand="location"
 >
-  <TitleHero title="Location" accent="trois studios à Annecy" left="Espace Daléas" right="Location de salles" />
+  <BrandHero kicker="Espace Daléas — Annecy" title="Daléas Location" accent="trois studios à louer" image={images.salle1} pos="40% 50%" alt="Un studio de l’Espace Daléas">
+    Pour un cours, une répétition ou un stage : des studios équipés en plein centre d’Annecy, à l’heure ou le temps d’un week-end.
+    <Fragment slot="ctas">
+      <a href="/location/reservation/" class="btn">Faire une demande</a>
+      <a href="/location/tarifs/" class="tlink">Dès 25 € de l’heure</a>
+    </Fragment>
+  </BrandHero>
 
-  <section class="lo">
-    <div class="lo__media">
-      <Image src={atelier} alt="Pinceaux et peintures dans un atelier d’artiste" widths={[800, 1400]} sizes="(max-width: 900px) 100vw, 50vw" loading="eager" />
-      <p class="lo__cap label">{site.address.venue} — {site.address.street}, {site.address.city}</p>
+  <section class="sec wrap">
+    <SectionHead n="01" label="Les salles">
+      Trois studios, <em>un même tarif</em>
+      <Fragment slot="aside">
+        <p>Parquet, miroirs, sono, et un grand vestiaire avec douches.</p>
+        <a href="/location/salles/" class="tlink">Voir les salles</a>
+      </Fragment>
+    </SectionHead>
+    <div class="lh__rooms">
+      {rooms.map((r) => (
+        <PhotoCard href={roomUrl(r)} photo={r.img} pos={r.pos} label="Studio" title={r.name} meta={r.features.join(' · ')} ratio="4 / 3" />
+      ))}
     </div>
+  </section>
 
-    <div class="lo__body">
-      <p class="label muted">Location de salles</p>
-      <p class="lo__t"><span class="lo__n">3</span><span>studios<br /><em>à louer</em></span></p>
+  <section class="sec sec--tight wrap">
+    <SectionHead n="02" label="Tarifs">À l’heure <em>ou au week-end</em></SectionHead>
+    <RentalPrices />
+  </section>
 
-      <ul class="lo__feats">
-        {features.map(([k, v], i) => (
-          <li data-reveal style={`--d:${i * 0.06}s`}><span class="label muted">{String(i + 1).padStart(2, '0')}</span><span class="lo__fk">{k}</span><span class="prose muted">{v}</span></li>
-        ))}
-      </ul>
-
-      <form class="msg" data-msg data-to={site.rentalPhone} data-mail={site.email} onsubmit="return false">
-        <p class="label muted">Composer sa demande</p>
-        <p class="msg__text">
-          Bonjour, je souhaite louer un studio pour
-          {fields.map((f, i) => (
-            <>
-              <label class="msg__sel">
-                <span class="sr-only">{f.label}</span>
-                <select data-k={f.k}>{f.opts.map((o) => <option>{o}</option>)}</select>
-              </label>{i < fields.length - 1 ? (i === 0 ? ', ' : ', de préférence ') : '.'}
-            </>
-          ))}
-        </p>
-        <div class="ctas msg__send">
-          <a href={sms(site.rentalPhone)} class="btn" data-sms>Envoyer par SMS</a>
-          <a href={`mailto:${site.email}`} class="tlink" data-mail-link>Par e-mail</a>
-          <span class="label muted">{site.rentalPhone}</span>
-        </div>
-      </form>
+  <section class="sec wrap">
+    <SectionHead n="03" label="Comment ça marche">Réserver <em>en trois temps</em></SectionHead>
+    <ol class="rows">
+      {steps.map(([k, v], i) => (
+        <li data-reveal style={`--d:${i * 0.06}s`}>
+          <span class="label muted">{String(i + 1).padStart(2, '0')}</span>
+          <span class="rows__big">{k}</span>
+          <span class="prose muted">{v}</span>
+        </li>
+      ))}
+    </ol>
+    <div class="ctas lh__cta">
+      <a href="/location/reservation/" class="btn">Faire une demande</a>
+      <a href={sms(site.rentalPhone)} class="tlink">SMS {site.rentalPhone}</a>
     </div>
   </section>
 </Base>
 
 <style>
-  .lo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100dvh; }
-  .lo__media { position: sticky; top: 0; height: 100dvh; overflow: hidden; }
-  .lo__media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
-  .lo__cap { position: absolute; left: var(--side); bottom: 1.5rem; color: #fff; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4); }
-
-  .lo__body { display: flex; flex-direction: column; gap: clamp(2rem, 5vh, 3.5rem); padding: var(--section) var(--side) var(--section) clamp(2rem, 5vw, 5rem); }
-  .lo__t { display: flex; align-items: flex-end; gap: 0.15em; font-size: clamp(2.4rem, 5vw, 5rem); font-weight: 200; line-height: 0.95; letter-spacing: var(--tr-display); text-transform: uppercase; }
-  .lo__t em { font-weight: 300; }
-  .lo__n { font-size: 3.4em; line-height: 0.72; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
-
-  .lo__feats { border-top: 1px solid var(--ink); }
-  .lo__feats li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0.25rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
-  .lo__feats li .prose { grid-column: 2; }
-  .lo__fk { font-size: clamp(1.1rem, 1.6vw, 1.4rem); font-weight: 300; text-transform: uppercase; letter-spacing: var(--tr-h3); }
-
-  .msg { display: grid; gap: 1.25rem; padding: clamp(1.25rem, 2.5vw, 2rem); border-radius: 4px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
-  .msg__text { font-size: clamp(1.3rem, 2.1vw, 1.9rem); font-weight: 300; line-height: 1.6; letter-spacing: var(--tr-lead); }
-  .msg__sel { position: relative; display: inline-block; }
-  .msg__sel select {
-    appearance: none;
-    -webkit-appearance: none;
-    padding: 0 1.1em 0 0;
-    border: 0;
-    border-bottom: 1px solid currentColor;
-    border-radius: 0;
-    background: transparent;
-    color: var(--fg);
-    font: inherit;
-    letter-spacing: inherit;
-    cursor: pointer;
-    transition: color 0.3s var(--ease-out);
-  }
-  .msg__sel::after { content: ''; position: absolute; right: 0.15em; top: 50%; width: 0.38em; height: 0.38em; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: translateY(-75%) rotate(45deg); pointer-events: none; }
-  .msg__sel select:hover { color: var(--plum); }
-  .msg__sel select:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-  .msg__sel option { color: #000; }
-  .msg__send { margin-top: 0.5rem; }
-
-  @media (max-width: 900px) {
-    .lo { grid-template-columns: 1fr; }
-    .lo__media { position: relative; height: 60vh; }
-    .lo__body { padding: 3rem var(--side) var(--section); }
-  }
+  .lh__rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .lh__cta { margin-top: 2.5rem; }
+  @media (max-width: 800px) { .lh__rooms { grid-template-columns: 1fr; } }
 </style>
-
-<script>
-  const form = document.querySelector<HTMLElement>('[data-msg]');
-  if (form) {
-    const selects = [...form.querySelectorAll<HTMLSelectElement>('select')];
-    const smsLink = form.querySelector<HTMLAnchorElement>('[data-sms]')!;
-    const mailLink = form.querySelector<HTMLAnchorElement>('[data-mail-link]')!;
-    const to = `+33${(form.dataset.to || '').replace(/\s/g, '').slice(1)}`;
-    const build = () => {
-      const v = Object.fromEntries(selects.map((s) => [s.dataset.k, s.value]));
-      const text = `Bonjour, je souhaite louer un studio de l’Espace Daléas pour ${v.act}, ${v.freq}, de préférence ${v.when}. Merci de me dire quelles sont vos disponibilités.`;
-      smsLink.href = `sms:${to}?&body=${encodeURIComponent(text)}`;
-      mailLink.href = `mailto:${form.dataset.mail}?subject=${encodeURIComponent('Location de studio')}&body=${encodeURIComponent(text)}`;
-    };
-    selects.forEach((s) => s.addEventListener('change', build));
-    build();
-  }
-</script>

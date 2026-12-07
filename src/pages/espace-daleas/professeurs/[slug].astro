@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import TitleHero from '../../../components/TitleHero.astro';
+import PhotoCard from '../../../components/PhotoCard.astro';
+import { teachers, teacherUrl, type Teacher } from '../../../data/brands';
+import { tel } from '../../../data/site';
+import { img } from '../../../data/images';
+
+export function getStaticPaths() {
+  return teachers.filter((t) => !t.href).map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+const { t } = Astro.props as { t: Teacher };
+const others = teachers.filter((o) => o.slug !== t.slug).slice(0, 3);
+---
+<Base title={t.name} description={`${t.name}, ${t.discipline} à l’Espace Daléas, Annecy. ${t.short}`} brand="espace">
+  <TitleHero title={t.name} accent={t.org ? `${t.discipline} · ${t.org}` : t.discipline} left="Espace Daléas" right="Professeur" />
+
+  <section class="wrap sec sec--tight tp">
+    <div class="tp__photo" data-clip>
+      {t.img ? (
+        <Image src={img(t.img)} alt={`Portrait de ${t.name}`} widths={[500, 900]} sizes="(max-width: 900px) 100vw, 40vw" style={`object-position:${t.pos ?? '50% 35%'}`} />
+      ) : (
+        <span class="tp__empty label">Photo à venir</span>
+      )}
+    </div>
+    <div class="tp__txt">
+      {t.todo && <p class="chip">Fiche à compléter</p>}
+      {t.check && <p class="chip tp__check">À confirmer : {t.check}</p>}
+      <p class="tp__lead" data-reveal>{t.short}</p>
+      <div class="prose muted">{t.bio.map((p) => <p>{p}</p>)}</div>
+
+      <ul class="rows tp__facts">
+        <li><span class="label muted">Pratique</span><span>{t.discipline}</span></li>
+        {t.org && <li><span class="label muted">Structure</span><span>{t.org}</span></li>}
+        <li>
+          <span class="label muted">À l’Espace</span>
+          <span>
+            {t.classes.length ? (
+              <ul class="tp__cl">{t.classes.map((c) => <li><span class="tp__day">{c.day}</span> {c.start} – {c.end} · {c.title}</li>)}</ul>
+            ) : 'Ateliers ponctuels'}
+          </span>
+        </li>
+        {t.prices && <li><span class="label muted">Tarifs</span><span>{t.prices}</span></li>}
+        {t.phone && <li><span class="label muted">Téléphone</span><span><a href={tel(t.phone)} class="tlink">{t.phone}</a></span></li>}
+        {t.email && <li><span class="label muted">E-mail</span><span><a href={`mailto:${t.email}`} class="tlink">{t.email}</a></span></li>}
+      </ul>
+
+      <div class="ctas">
+        {t.phone && <a href={tel(t.phone)} class="btn">Appeler</a>}
+        {t.site && <a href={t.site} class="tlink" target="_blank" rel="noopener">Son site ↗</a>}
+        {t.link && <a href={t.link.href} class="tlink">Site {t.link.label}</a>}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec sec--tight">
+    <div class="tp__more-h">
+      <p class="label muted">Les autres professeurs</p>
+      <a href="/espace-daleas/professeurs/" class="tlink">Tous les professeurs</a>
+    </div>
+    <div class="tp__more">
+      {others.map((o) => (
+        <PhotoCard href={teacherUrl(o)} photo={o.img} pos={o.pos} label={o.discipline} title={o.name} todo={o.todo} ratio="4 / 3" />
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .tp { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: start; }
+  .tp__photo { position: sticky; top: 7rem; aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden; background: var(--placeholder); }
+  .tp__photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .tp__empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--fg-muted); background: repeating-linear-gradient(135deg, var(--surface) 0 14px, transparent 14px 28px); }
+  .tp__txt { display: grid; gap: 1.5rem; justify-items: start; }
+  .tp__lead { font-size: clamp(1.4rem, 2.4vw, 2.2rem); font-weight: 300; line-height: 1.25; letter-spacing: var(--tr-h2); }
+  .tp__facts { width: 100%; --rc: 8rem minmax(0, 1fr); }
+  .tp__cl { display: grid; gap: 0.3rem; }
+  .tp__day { text-transform: capitalize; font-weight: 500; }
+  .tp__check { white-space: normal; }
+  .tp__more-h { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--ink); }
+  .tp__more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  @media (max-width: 900px) {
+    .tp { grid-template-columns: 1fr; }
+    .tp__photo { position: relative; top: 0; }
+    .tp__more { grid-template-columns: 1fr; }
+  }
+</style>

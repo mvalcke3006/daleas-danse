@@ -1,16 +1,21 @@
 ---
-import { navigation, site, tel, sms } from '../data/site';
+import { site } from '../data/site';
+import { brands, brandList, type BrandKey } from '../data/brands';
+
+interface Props { brand: BrandKey }
+const brand = brands[Astro.props.brand];
 const year = new Date().getFullYear();
-const word = 'Daléas Danse';
+const word = brand.name;
+const pages = [{ label: 'Accueil', href: brand.home }, ...brand.nav];
 ---
 <footer class="foot on-black">
   <div class="wrap foot__grid">
-    <p class="foot__lead">Une question ?<br /><em>Un appel suffit.</em></p>
+    <p class="foot__lead">{brand.footerLead[0]}<br /><em>{brand.footerLead[1]}</em></p>
 
     <div class="foot__col foot__c1">
-      <p class="label muted">Cours & stages</p>
-      {site.teachers.map((t) => (
-        <a href={tel(t.phone)} class="foot__tel"><span>{t.name}</span><span>{t.phone}</span></a>
+      <p class="label muted">{brand.contactsLabel}</p>
+      {brand.contacts.map((c) => (
+        <a href={c.href} class="foot__tel"><span>{c.label}</span><span>{c.value}</span></a>
       ))}
     </div>
 
@@ -21,14 +26,16 @@ const word = 'Daléas Danse';
     </div>
 
     <div class="foot__col foot__c3">
-      <p class="label muted">Location</p>
-      <a href={sms(site.rentalPhone)} class="foot__a">SMS {site.rentalPhone}</a>
-      <a href={`mailto:${site.email}`} class="foot__a">{site.email}</a>
+      <p class="label muted">Les univers Daléas</p>
+      {brandList.map((b) => (
+        <a href={b.home} class:list={['foot__a', b.key === brand.key && 'is-current']}>{b.name}</a>
+      ))}
+      <a href="/" class="foot__a">Accueil général</a>
     </div>
 
     <nav class="foot__col foot__c4" aria-label="Pied de page">
       <p class="label muted">Pages</p>
-      <ul>{navigation.map((n) => <li><a href={n.href} class="foot__a">{n.label}</a></li>)}</ul>
+      <ul>{pages.map((n) => <li><a href={n.href} class="foot__a">{n.label}</a></li>)}</ul>
     </nav>
 
     <div class="foot__col foot__c5">
@@ -103,7 +110,7 @@ const word = 'Daléas Danse';
     background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
     transition: color 0.3s var(--ease-out), background-size 0.5s var(--ease-expo);
   }
-  .foot__a:hover { color: var(--fg); background-size: 100% 1px; }
+  .foot__a:hover, .foot__a.is-current { color: var(--fg); background-size: 100% 1px; }
 
   .foot__word {
     display: flex;
