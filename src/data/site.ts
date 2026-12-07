@@ -40,10 +40,10 @@ export const announcement = {
   text: "Pour rejoindre un cours en cours d'année, contactez directement Diane ou Delphine.",
 };
 
-// Yoga de Maryse : téléphone, créneaux et tarif sont À DEMANDER À MARYSE (voir A-DEMANDER-A-MARYSE.md).
+// Yoga de Maryse : créneaux et tarif sont À DEMANDER À MARYSE (voir A-DEMANDER-A-MARYSE.md).
 // Ne rien inventer : tant qu'un champ est vide, la page /yoga-annecy/ affiche « À compléter ».
 export const maryseYoga = {
-  phone: '', // ex. '06 00 00 00 00'
+  phone: '06 10 32 74 85', // numéro de Maryse, confirmé par Maxence (le même que la location)
   slots: [] as { day: string; start: string; end: string; note?: string }[],
   price: '', // ex. 'xx € le trimestre'
 };

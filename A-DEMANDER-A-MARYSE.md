@@ -56,7 +56,7 @@ Tout ce qui est marqué « À compléter » ou « photos provisoires » sur le s
 - [ ] **Un seul domaine** (`daleas-danse.fr` avec les 3 parties) ou **trois domaines** (un par site) ?
 - [ ] Des **logos** pour l'Espace Daléas et pour Daléas Location ? (aujourd'hui, le même emblème partout)
 - [ ] Couleurs proposées : prune pour la Danse, vert pour l'Espace, bleu pour la Location. Ça lui va ?
-- [ ] Le **06 10 32 74 85** (affiché pour la location et l'accueil de l'Espace) : c'est le numéro de qui ? Toujours le bon ?
+- [x] Le **06 10 32 74 85** est le numéro de Maryse (confirmé par Maxence) : il sert pour la location, l'accueil de l'Espace et son yoga.
 - [ ] Quel contact général pour l'Espace Daléas (téléphone, e-mail) ?
 - [ ] Pour la location, demande par SMS ou e-mail (comme maintenant), ou faut-il un **calendrier des disponibilités**, un formulaire, voire un **paiement en ligne** ?
 - [ ] Le yoga de Maryse est un onglet de Daléas Danse. Maryse apparaît aussi dans la liste des profs de l'Espace, avec un lien vers cette page : c'est ok pour elle ?
@@ -149,7 +149,7 @@ Ces infos manquaient aux testeurs. La place est prête dans le site : rien ne s'
 | **À quels moments appeler** Diane et Delphine | `toConfirm.callHours` | `/contact-tel/` |
 | **Réduction famille** : un exemple chiffré pour 2 enfants | `toConfirm.familyDiscountExample` | page Tarifs |
 | **Accès** : parkings, bus, gare à pied | `toConfirm.access` | `/contact-tel/` et `/espace-daleas/le-lieu/` |
-| **Yoga de Maryse** : téléphone, créneaux, tarif | `maryseYoga` dans `src/data/site.ts` | `/yoga-annecy/` (affiche « À compléter » en attendant) |
+| **Yoga de Maryse** : créneaux, tarif (le téléphone est en place) | `maryseYoga` dans `src/data/site.ts` | `/yoga-annecy/` (affiche « À compléter » en attendant) |
 | **Prochains stages** : dates, intervenants, âge minimum, niveau | `weekends` et `summerCamp` dans `src/data/site.ts` | `/stages/` et `/danse/` |
 | **Studios** : surface et capacité | `surface` et `capacity` de chaque studio dans `src/data/brands.ts` | fiches des studios (« À préciser » en attendant) |
 
