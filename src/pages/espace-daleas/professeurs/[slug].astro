@@ -51,6 +51,9 @@ const others = teachers.filter((o) => o.slug !== t.slug).slice(0, 3);
         {t.site && <a href={t.site} class="tlink" target="_blank" rel="noopener">Son site ↗</a>}
         {t.link && <a href={t.link.href} class="tlink">Site {t.link.label}</a>}
       </div>
+      {/yoga/i.test(t.discipline) && (
+        <p class="prose muted">Autre cours de yoga dans le même lieu : <a href="/yoga-annecy/" class="tlink">le Viniyoga de Maryse Daléas</a>.</p>
+      )}
     </div>
   </section>
 

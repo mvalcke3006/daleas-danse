@@ -18,9 +18,14 @@ import { teachers, teacherUrl } from '../../../data/brands';
         <PhotoCard href={teacherUrl(t)} photo={t.img} pos={t.pos} label={t.org ? `${t.discipline} · ${t.org}` : t.discipline} title={t.name} meta={t.short} todo={t.todo} />
       ))}
     </div>
+    <p class="prose muted pr__yoga">
+      Aussi à la même adresse : le Viniyoga de Maryse Daléas, côté Daléas Danse.
+      <a href="/yoga-annecy/" class="tlink">Voir le yoga de Maryse</a>
+    </p>
   </section>
 </Base>
 
 <style>
+  .pr__yoga { margin-top: clamp(2rem, 4vw, 3rem); padding-top: 1.25rem; border-top: 1px solid var(--line); }
   .pr__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: clamp(2rem, 4vw, 3rem) clamp(1rem, 2vw, 1.5rem); }
 </style>

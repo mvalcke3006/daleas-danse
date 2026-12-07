@@ -2,7 +2,8 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import TitleHero from '../components/TitleHero.astro';
-import { site } from '../data/site';
+import { site, tel, maryseYoga } from '../data/site';
+import { teachers, teacherUrl } from '../data/brands';
 import yoga from '../assets/img/coursyogaannecy-marysedaleas.jpg';
 
 const path = [
@@ -11,6 +12,9 @@ const path = [
   ['Méthode Desikachar', 'Quatre ans auprès de Claude Maréchal, jusqu’à l’autorisation de transmettre.'],
   ['1967', 'Premiers cours de Viniyoga.'],
 ];
+// Les autres cours de yoga du lieu (professeurs de l'Espace Daléas).
+const otherYoga = teachers.filter((t) => /yoga/i.test(t.discipline));
+const mail = `mailto:${site.email}?subject=${encodeURIComponent('Yoga avec Maryse')}`;
 ---
 <Base
   title="Cours de yoga à Annecy"
@@ -34,10 +38,54 @@ const path = [
           <li data-reveal><span class="yo__k">{k}</span><span class="prose muted">{v}</span></li>
         ))}
       </ol>
-      <div class="ctas yo__cta">
-        <a href="/contact-tel/" class="btn">Horaires & inscription</a>
-        <a href="/espace-daleas/professeurs/" class="tlink">Les profs de l’Espace Daléas</a>
+
+      <p class="label muted yo__h" id="pratique">Horaires & tarif</p>
+      <ul class="rows yo__facts">
+        <li>
+          <span class="label muted">Jours et horaires</span>
+          <span>
+            {maryseYoga.slots.length
+              ? <ul class="yo__slots">{maryseYoga.slots.map((s) => <li><span class="yo__day">{s.day}</span> {s.start} – {s.end}{s.note && ` · ${s.note}`}</li>)}</ul>
+              : <span class="chip">À compléter</span>}
+          </span>
+        </li>
+        <li><span class="label muted">Tarif</span><span>{maryseYoga.price || <span class="chip">À compléter</span>}</span></li>
+        <li><span class="label muted">Lieu</span><span>{site.address.venue}, {site.address.street}, {site.address.zip} {site.address.city}</span></li>
+      </ul>
+
+      <div class="yo__contact" id="contact">
+        <p class="label muted">Contacter Maryse</p>
+        <ul class="rows yo__facts">
+          <li>
+            <span class="label muted">Téléphone</span>
+            <span>{maryseYoga.phone ? <a href={tel(maryseYoga.phone)} class="tlink">{maryseYoga.phone}</a> : <span class="chip">À compléter</span>}</span>
+          </li>
+          <li><span class="label muted">E-mail de l’école</span><span><a href={mail} class="tlink yo__mail">{site.email}</a></span></li>
+        </ul>
+        <div class="ctas">
+          {maryseYoga.phone
+            ? <a href={tel(maryseYoga.phone)} class="btn">Appeler Maryse</a>
+            : <a href={mail} class="btn">Écrire à l’école</a>}
+        </div>
       </div>
+    </div>
+  </section>
+
+  <section class="wrap sec sec--tight">
+    <div class="yo__more">
+      <p class="label muted">Autres cours de yoga dans le même lieu</p>
+      <p class="prose muted">D’autres professeurs enseignent le yoga à l’Espace Daléas, à la même adresse.</p>
+      <ul class="yo__others">
+        {otherYoga.map((t) => (
+          <li>
+            <a href={teacherUrl(t)} class="yo__other">
+              <span class="yo__k">{t.name}</span>
+              <span class="prose muted">{t.discipline}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a href="/espace-daleas/professeurs/" class="tlink">Tous les professeurs de l’Espace Daléas</a>
     </div>
   </section>
 </Base>
@@ -52,7 +100,15 @@ const path = [
   .yo__path { border-top: 1px solid var(--ink); }
   .yo__path li { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 0.4rem 1.5rem; align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--line); }
   .yo__k { font-size: clamp(1.2rem, 1.8vw, 1.6rem); font-weight: 300; text-transform: uppercase; letter-spacing: var(--tr-h3); }
-  .yo__cta { margin-top: 1.5rem; }
+  .yo__facts { --rc: 9rem minmax(0, 1fr); }
+  .yo__slots { display: grid; gap: 0.3rem; }
+  .yo__day { text-transform: capitalize; font-weight: 500; }
+  .yo__contact { display: grid; gap: 1.25rem; margin-top: 2rem; padding: clamp(1.25rem, 2.5vw, 2rem); border-radius: 4px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+  .yo__mail { overflow-wrap: anywhere; }
+  .yo__more { display: grid; gap: 1rem; justify-items: start; padding-top: 1.5rem; border-top: 1px solid var(--ink); }
+  .yo__others { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0 clamp(1rem, 3vw, 3rem); }
+  .yo__other { display: grid; gap: 0.2rem; min-height: 44px; padding: 1rem 0; border-bottom: 1px solid var(--line); transition: color 0.3s var(--ease-out); }
+  .yo__other:hover { color: var(--plum); }
 
   @media (max-width: 900px) {
     .yo { grid-template-columns: 1fr; }

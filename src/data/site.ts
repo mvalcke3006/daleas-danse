@@ -40,6 +40,14 @@ export const announcement = {
     "Reprise des cours adultes le jeudi 3 septembre et des enfants / ados le vendredi 4 septembre 2026. Pour rejoindre un cours en cours d'année, contactez directement Diane ou Delphine.",
 };
 
+// Yoga de Maryse : téléphone, créneaux et tarif sont À DEMANDER À MARYSE (voir A-DEMANDER-A-MARYSE.md).
+// Ne rien inventer : tant qu'un champ est vide, la page /yoga-annecy/ affiche « À compléter ».
+export const maryseYoga = {
+  phone: '', // ex. '06 00 00 00 00'
+  slots: [] as { day: string; start: string; end: string; note?: string }[],
+  price: '', // ex. 'xx € le trimestre'
+};
+
 export const navigation = [
   { label: 'L’école', href: '/ecole/' },
   { label: 'Horaires', href: '/horaires/' },
