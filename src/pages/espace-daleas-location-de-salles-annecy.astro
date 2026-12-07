@@ -6,12 +6,12 @@ import SectionHead from '../components/SectionHead.astro';
 import PhotoCard from '../components/PhotoCard.astro';
 import RentalPrices from '../components/RentalPrices.astro';
 import { rooms, roomUrl, brands } from '../data/brands';
-import { site, sms } from '../data/site';
+import { site, sms, tel } from '../data/site';
 import { images } from '../data/images';
 
 const steps = [
   ['Choisir', 'Un studio, une formule : à l’heure ou au week-end.'],
-  ['Demander', 'Un SMS ou un e-mail avec l’activité et le moment souhaité.'],
+  ['Demander', 'Un appel, un SMS ou un e-mail avec l’activité et le moment souhaité.'],
   ['Pratiquer', 'Le studio est à vous, vestiaire et douches compris.'],
 ];
 ---
@@ -62,7 +62,8 @@ const steps = [
     </ol>
     <div class="ctas lh__cta">
       <a href="/location/reservation/" class="btn">Faire une demande</a>
-      <a href={sms(site.rentalPhone)} class="tlink">SMS {site.rentalPhone}</a>
+      <a href={tel(site.rentalPhone)} class="tlink">Appeler le {site.rentalPhone}</a>
+      <a href={sms(site.rentalPhone)} class="tlink">SMS</a>
     </div>
   </section>
 </Base>

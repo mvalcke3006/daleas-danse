@@ -36,9 +36,12 @@ const address = `${site.address.street}, ${site.address.zip} ${site.address.city
     </div>
     <div class="ct-info__c">
       <p class="label muted">Location de salles</p>
-      <p class="ct-info__big"><a href={sms(site.rentalPhone)}>{site.rentalPhone}</a></p>
+      <p class="ct-info__big"><a href={tel(site.rentalPhone)}>{site.rentalPhone}</a></p>
       <p class="prose"><a href={`mailto:${site.email}`}>{site.email}</a></p>
-      <div class="ct-info__act"><a href={sms(site.rentalPhone)} class="tlink">Envoyer un SMS</a></div>
+      <div class="ct-info__act">
+        <a href={tel(site.rentalPhone)} class="tlink">Appeler</a>
+        <a href={sms(site.rentalPhone)} class="tlink">Envoyer un SMS</a>
+      </div>
     </div>
     <div class="ct-info__c">
       <p class="label muted">Suivre</p>

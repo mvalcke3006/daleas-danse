@@ -82,11 +82,12 @@ export const brands: Record<BrandKey, Brand> = {
       { label: 'Réserver', href: '/location/reservation/', img: 'atelier', quick: true },
     ],
     contacts: [
+      { label: 'Appeler', value: site.rentalPhone, href: tel(site.rentalPhone) },
       { label: 'SMS', value: site.rentalPhone, href: sms(site.rentalPhone) },
       { label: 'E-mail', value: site.email, href: `mailto:${site.email}` },
     ],
     contactsLabel: 'Réservations',
-    footerLead: ['Un studio libre ?', 'Un SMS suffit.'],
+    footerLead: ['Un studio libre ?', 'Un appel ou un SMS suffit.'],
   },
 };
 

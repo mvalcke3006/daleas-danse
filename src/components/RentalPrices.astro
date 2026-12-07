@@ -1,6 +1,7 @@
 ---
 // Tarifs de location, identiques pour les 3 studios.
 import { rental } from '../data/brands';
+import { site, tel, sms } from '../data/site';
 ---
 <div class="rp">
   <div class="rp__card rp__card--main" data-reveal>
@@ -21,6 +22,11 @@ import { rental } from '../data/brands';
   </div>
 </div>
 <p class="label muted rp__foot">Même tarif quel que soit le studio.</p>
+<div class="ctas rp__call">
+  <span class="rp__num">{site.rentalPhone}</span>
+  <a href={tel(site.rentalPhone)} class="tlink">Appeler</a>
+  <a href={sms(site.rentalPhone)} class="tlink">SMS</a>
+</div>
 
 <style>
   .rp { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 10px; }
@@ -35,5 +41,7 @@ import { rental } from '../data/brands';
   .rp__l .muted { font-size: 13px; letter-spacing: var(--tr-caps); }
   .rp__v { font-size: clamp(1.8rem, 3.4vw, 3rem); font-weight: 200; letter-spacing: var(--tr-h2); font-variant-numeric: tabular-nums; }
   .rp__foot { margin-top: 1rem; }
+  .rp__call { margin-top: 1.25rem; }
+  .rp__num { font-size: clamp(1.3rem, 2vw, 1.7rem); font-weight: 300; font-variant-numeric: tabular-nums; }
   @media (max-width: 800px) { .rp { grid-template-columns: 1fr; } }
 </style>

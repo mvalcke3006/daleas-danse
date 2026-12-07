@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import TitleHero from '../../components/TitleHero.astro';
 import { rooms, rental } from '../../data/brands';
-import { site, sms } from '../../data/site';
+import { site, sms, tel } from '../../data/site';
 import { images } from '../../data/images';
 
 const weekendShort: Record<string, string> = { '½ journée': 'le matin', 'Soirée': 'en soirée', 'Journée': 'la journée' };
@@ -31,7 +31,7 @@ const weekdays = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', '
   image="/og/location.jpg"
   brand="location"
 >
-  <TitleHero title="Réserver" accent="un studio" left="Daléas Location" right={`SMS ${site.rentalPhone}`} />
+  <TitleHero title="Réserver" accent="un studio" left="Daléas Location" right={`Tél. & SMS ${site.rentalPhone}`} />
 
   <section class="wrap sec sec--tight rv">
     <form class="msg" data-msg data-to={site.rentalPhone} data-mail={site.email} onsubmit="return false">
@@ -83,6 +83,7 @@ const weekdays = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', '
       <div class="ctas msg__send">
         <a href={sms(site.rentalPhone)} class="btn" data-sms>Envoyer par SMS</a>
         <a href={`mailto:${site.email}`} class="tlink" data-mail-link>Par e-mail</a>
+        <a href={tel(site.rentalPhone)} class="tlink">Ou appeler le {site.rentalPhone}</a>
       </div>
       <p class="label muted">Le message s’ouvre dans votre application, prêt à envoyer. Vous pouvez laisser vide ce que vous ne savez pas encore.</p>
     </form>
